@@ -200,7 +200,7 @@ For the walkthrough.
 
 ## Time spent
 
-About 2h 41m from the first commit (11:23) to 14:34 on 2026-12-07, less a 30-minute lunch. This excludes any planning before the first commit, and the README step.
+About 3h 28m from the first commit (11:23) to 15:21 on 2026-12-07, less a 30-minute lunch. The core app was done at 14:34, after about 2h 41m; Docker, the README, visual refinements and configuration notes came after. This excludes any planning before the first commit.
 
 ## Not yet verified
 
@@ -222,3 +222,25 @@ About 2h 41m from the first commit (11:23) to 14:34 on 2026-12-07, less a 30-min
 ## Revisit if time allows
 
 - Tiered bid increments.
+- Market configuration, so the app works for US data (below).
+- Other configuration (below).
+
+## Market configuration (considered, not built)
+
+The data is Canadian, and the app assumes it: `en-CA` and `CAD`, kilometres, "Province", a $500 increment and slider step, a 5,000 km odometer step and three title statuses.
+
+With more time:
+- One definition per market: locale, currency, distance unit, region label, bid increment, slider steps and data source.
+- Neutral field names inside the app (`odometer`, `region`), mapped in `src/data/`. Source files stay untouched.
+- No currency or unit conversion: each market's data arrives in its own.
+- The market chosen at build time, defaulting to Canada, with saved bids kept separate per market.
+- Also needed for a real US launch: further title types, and tax and fee rules.
+
+## Other configuration (considered, not built)
+
+No configuration system: nothing needs to change today, and unused settings make the code harder to explain. Who would change a value decides where it belongs.
+
+- **Auction rules are data, not app configuration:** duration, bid increment, and buy-now and reserve behaviour. The server would send them with each auction, and `getMinimumBid` would read the increment from it instead of `BID_INCREMENT`.
+- **Product choices** would be operator settings or feature flags: countdown thresholds, default sort, whether buy now is offered.
+- **Branding** would have one definition: the name is repeated in the header, tab titles and `index.html`. Colours are already central in `src/index.css`.
+- **Not configuration:** the demo's schedule windows and 24-hour reset go away with real auction times. Debounce, clock tick and grid tuning stay as constants beside their code.

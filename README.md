@@ -109,10 +109,12 @@ I built this with Claude Code. I agreed a plan first, then ran one step at a tim
 
 ## Time spent
 
-About 2 hours 40 minutes of building, from the first commit to a working app. That excludes planning beforehand, and the Docker setup and this README afterwards. I ordered the work so the core was done first: rules, inventory, vehicle page, then bidding and buy now.
+About 3 hours 30 minutes, excluding planning beforehand. The core app took about 2 hours 40 minutes, ordered so the essentials came first: rules, inventory, vehicle page, then bidding and buy now. Docker, this README and visual refinements came after.
 
 ## What I'd do with more time
 
+- **Support for US and other markets:** locale, currency, distance unit, province or state, bid increment and data source are now fixed to the Canadian data. I would make them one configuration per market.
+- **Auction rules as data:** duration, bid increment and buy-now rules would come with each auction from the server, not from constants in the app, because sellers and sale types differ.
 - **A server for bids:** validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
 - **Server-side search and paging,** instead of bundling every vehicle into the app. This would also fix the build's size warning.
 - **Integration tests** of the bid flow through the UI, and a pipeline that runs lint, tests and build on each push.
