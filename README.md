@@ -50,6 +50,7 @@ The build warns that one chunk is over 500 kB. That is the bundled vehicle data;
 ## What I built
 
 - **Inventory:** search by year, make, model, trim, VIN or lot; filters, including "Your bids" for what you have bid on or bought; sorting. Search, filters and sort are kept in the URL.
+- **On phones:** swipe through a vehicle's photos on its card.
 - **Vehicle page:** photos, specs, condition grade and report, damage notes, dealership, location and the auction panel.
 - **Bidding:** a confirm step, then the current bid and bid count update in the list and on the vehicle page, and survive a refresh.
 - **Buy now:** offered while bidding is below the buy-now price, with its own confirm step.

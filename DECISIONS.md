@@ -180,6 +180,12 @@ This is likely a configuration decision on the auctioneer's side, set per market
 - The buyer's standing is a tinted box on the vehicle page and a label on cards: green, or amber if they led and the reserve was not met. "Your bid was placed" now shows in that box, near the price, instead of below Buy now.
 - The bid field has no up and down arrows: they stepped by $1, which is no use with a $500 increment.
 
+## Card photos on phones
+
+- Below 640px wide, a card's photos can be swiped through, with a "2 / 6" counter. Tapping one still opens the vehicle. Wider screens show the first photo only.
+- Native scrolling with scroll snapping, not a carousel library or touch handlers.
+- Cut: no arrow buttons, and a card goes back to its first photo after scrolling far away, because off-screen cards are not kept. The vehicle page has all the photos.
+
 ## Docker (optional)
 
 An extra way to run the app, so a clone behaves the same on any machine with Docker. `npm` stays the main way.

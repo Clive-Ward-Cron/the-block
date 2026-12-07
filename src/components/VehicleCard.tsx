@@ -3,10 +3,10 @@ import { canBuyNow, getReserveStatus } from '../domain/bidding'
 import { formatMoney, formatOdometer } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
 import { getBidCountText, getBuyerStanding, getPriceLabel, getStandingStyle, getVehicleName, reserveLabels } from './listingText'
+import { CardPhotos } from './CardPhotos'
 import { StatusBadge } from './StatusBadge'
 import { TimeText } from './TimeText'
 import { TitleBadge } from './TitleBadge'
-import { VehicleImage } from './VehicleImage'
 
 export function VehicleCard({ listing, now }: { listing: Listing; now: number }) {
   const { vehicle, status } = listing
@@ -20,11 +20,12 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
       <div className="relative">
-        <VehicleImage src={vehicle.images[0]} alt={`Photo of ${name}`} />
-        <div className="absolute top-2 left-2">
+        <CardPhotos vehicleId={vehicle.id} images={vehicle.images} name={name} />
+        {/* z-10 keeps the badges above the photos on phones. */}
+        <div className="absolute top-2 left-2 z-10">
           <StatusBadge status={status} />
         </div>
-        <div className="absolute top-2 right-2">
+        <div className="absolute top-2 right-2 z-10">
           <TitleBadge vehicle={vehicle} />
         </div>
       </div>
