@@ -198,18 +198,18 @@ About 2h 41m from the first commit (11:23) to 14:34 on 2026-12-07, less a 30-min
 - A real phone, including double-taps.
 - A screen reader.
 - Safari and Firefox: browser checks used Chromium only.
-- A fresh clone run by following the README (plan step 7).
+- A clone from GitHub. A local clone was installed, tested, built and run, with and without Docker.
+
+## README
+
+- `README.md` is the submission. The original brief is copied to [docs/CHALLENGE.md](docs/CHALLENGE.md), changing only its relative links.
+- The README says `npm ci`, so everyone gets the versions in the lockfile.
 
 ## Before submitting
 
-- Write `README.md` from `SUBMISSION.md`. State Node 22.22+, 24, or 26+, and that photos are external placeholders that need a network connection. Include the optional Docker commands above.
 - Push: GitHub does not have the latest commits until then.
 - Clone from GitHub, run it by following the README, and check that the reader has access.
 
 ## Revisit if time allows
 
 - Tiered bid increments.
-
-## README note (draft)
-
-> Auction times are rescheduled relative to first load so the demo has live, upcoming and ended auctions. Auctions last 48 hours. The schedule resets after 24 hours, which also clears your bids and purchases.

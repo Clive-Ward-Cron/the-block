@@ -1,6 +1,6 @@
 # The Block
 
-Buyer side of a vehicle auction, built for a 3-4 hour coding challenge. See `README.md` for the brief, `PLAN.md` for the spec and ordered steps, and `DECISIONS.md` for the reasoning.
+Buyer side of a vehicle auction, built for a 3-4 hour coding challenge. See `docs/CHALLENGE.md` for the brief, `README.md` for how to run it, `PLAN.md` for the spec and ordered steps, and `DECISIONS.md` for the reasoning.
 
 ## Stack
 

@@ -1,146 +1,120 @@
-<p align="center">
-  <img src="docs/the_block_repo.png" alt="The Block challenge hero image" width="960" />
-</p>
-
 # The Block
 
-### A coding challenge from OPENLANE
+The buyer side of a vehicle auction: browse and search 200 vehicles, inspect one, and bid on it or buy it now.
 
----
+This is my submission for OPENLANE's coding challenge. The original brief is in [docs/CHALLENGE.md](docs/CHALLENGE.md).
 
-OPENLANE powers one of the world's largest digital marketplaces for used vehicles. Every day, thousands of vehicles move through our platform - inspected, listed, auctioned, and sold. Your job is to interpret what we do and bring a working prototype to life.
+## How to run
 
-We're hiring for a team that builds fast, thinks independently, and takes ownership. This challenge is part of that process.
+You need Node 22.22+, 24, or 26+ and npm.
 
-## The Challenge
-
-Build the **buyer side of a vehicle auction platform as a web or mobile application**. We've included a dataset of 200 vehicles in [`data/vehicles.json`](data/vehicles.json), each listed by a selling dealership.
-
-A buyer should be able to browse inventory, inspect vehicle details, and place bids. That's the core experience. How you structure the product and how far you take it is up to you.
-
-## Core Requirements
-
-- Browse and search the vehicle inventory
-- Vehicle detail views with specs, condition, damage notes, selling dealership, and photos
-- A bidding experience where a buyer can place bids on vehicles
-- A usable experience that works well on the platform you choose
-- Clear instructions in your README for how to run the project locally
-
-## Assumptions You Can Make
-
-- This is a prototype, not a production launch.
-- Please spend no more than 3-4 hours of work on this. If you spend more, that's your call, but we do not expect a fully built marketplace.
-- Use any framework, language, or stack.
-- If you want stack examples that fit this challenge, React + Vite is a good web option, and SwiftUI for iOS or Compose for Android are reasonable native mobile examples. None of these are required.
-- You may use AI tools and coding assistants, and their use is encouraged. Be ready to explain how you used them, what decisions you made, and what parts of the implementation you would refine.
-- Authentication and user accounts are **not required**.
-- A frontend-only implementation is completely acceptable.
-- You do **not** need to build seller workflows, checkout, payments, or dealer admin tooling.
-- Auction timestamps in the dataset are synthetic scheduling data. If you want to show countdowns or "live" states, it's fine to normalize them relative to "now" in your prototype.
-- Make reasonable product decisions, document your assumptions, and optimize for clarity over surface area.
-
-## Minimum Bar
-
-At a minimum, we want to see:
-
-- Inventory browsing and search
-- A clear vehicle detail experience
-- A bid flow with updated visible state
-- A usable experience on desktop and mobile
-- A repo we can clone and run by following your README
-
-## Stretch Ideas
-
-These are optional. Only do them if the basics are solid.
-
-- We care more about judgment than about any specific extra feature.
-- If you go beyond the basics, focus on improvements that make the buyer experience clearer, more useful, or more trustworthy.
-- That could show up in product decisions, UX details, implementation quality, or any other thoughtful extension that fits the timebox.
-
-## What to Submit
-
-1. **Fork this repo** to your own GitHub account
-2. Complete the challenge work in your fork
-3. Include a **README** in your repo with setup instructions and notable decisions
-4. When you're finished, share the link to your repo with your contact at **OPENLANE**
-
-We've included a [submission template](SUBMISSION.md) if you want a starting point.
-
-We should be able to clone your repo and have it running locally by following your README.
-
-## Timeline
-
-You have **5 days** from when you receive this challenge to submit it.
-
-This is not a speed run. We care more about your decisions and tradeoffs than the total number of features.
-
-## What Happens Next
-
-After you submit, we'll schedule a **45-60 minute walkthrough** where you'll screen-share and walk us through what you built. More details are in [`WALKTHROUGH.md`](WALKTHROUGH.md).
-
-## How We Evaluate
-
-We're not checking boxes. Here's what we care about:
-
-| | What we're looking at |
-|---|---|
-| **Product thinking** | Did you make smart decisions about what to build and how it should work? Does the UX make sense? |
-| **Craft** | Does it look and feel intentional? The details matter - design, layout quality, polish. |
-| **Technical quality** | Is the code clean, well-structured, and easy to follow? |
-| **Judgment** | Did you scope the work well for the time budget and make sensible tradeoffs? |
-| **Workflow** | Can you walk us through how you built it and why? (assessed in the walkthrough) |
-
-## The Data
-
-The vehicle dataset is at [`data/vehicles.json`](data/vehicles.json). Each vehicle includes:
-
-- Lot number, VIN, make, model, year, and trim
-- Specs (engine, transmission, drivetrain, fuel type, odometer)
-- Condition (grade, report, damage notes, title status)
-- Auction details (starting bid, reserve price, buy now price, auction start time)
-- Current bid and bid count (some vehicles already have active bids)
-- Location (city and province)
-- Selling dealership
-- Placeholder image URLs
-
-Here's what a single vehicle looks like:
-
-```json
-{
-  "id": "3cc3b89e-68b0-479e-af39-bca6251ea0b4",
-  "vin": "TRD7L1KS0HNB5X3K3",
-  "year": 2023,
-  "make": "Ford",
-  "model": "Bronco",
-  "trim": "Big Bend",
-  "body_style": "SUV",
-  "exterior_color": "Burgundy",
-  "interior_color": "Beige",
-  "engine": "2.7L EcoBoost V6",
-  "transmission": "automatic",
-  "drivetrain": "4WD",
-  "odometer_km": 47731,
-  "fuel_type": "gasoline",
-  "condition_grade": 3.8,
-  "condition_report": "Average condition. Has some visible wear on high-touch surfaces. Engine and transmission perform within normal parameters.",
-  "damage_notes": [
-    "Scratch on liftgate",
-    "Minor rust on wheel wells",
-    "Paint peeling on roof rack"
-  ],
-  "title_status": "clean",
-  "province": "Ontario",
-  "city": "Toronto",
-  "auction_start": "2026-04-05T14:00:00",
-  "starting_bid": 14500,
-  "reserve_price": 25000,
-  "buy_now_price": null,
-  "images": ["https://placehold.co/800x600?text=2023+Ford+Bronco+Photo+1", "..."],
-  "selling_dealership": "King City Auto",
-  "lot": "A-0043",
-  "current_bid": 22800,
-  "bid_count": 16
-}
+```sh
+git clone https://github.com/Clive-Ward-Cron/the-block.git
+cd the-block
+npm ci
+npm run dev
 ```
 
-The data is synthetic but meant to feel realistic. Use it however you want. Should you need reasonable accommodation, please reach out to careers@openlane.com
+Open the address Vite prints, normally http://localhost:5173.
+
+No environment variables, database or backend are needed. Vehicle photos are external placeholders, so they need a network connection; a fallback image shows if one fails.
+
+### With Docker (optional)
+
+If you would rather not install Node, with Docker running:
+
+```sh
+docker build -t the-block .
+docker run --rm -p 8080:8080 the-block
+```
+
+Then open http://localhost:8080. This serves the production build.
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests |
+| `npm run lint` | Lint with oxlint |
+| `npm run build` | Type-check and production build |
+| `npm run preview` | Serve the production build locally |
+
+The build warns that one chunk is over 500 kB. That is the bundled vehicle data; see [What I'd do with more time](#what-id-do-with-more-time).
+
+### Trying it out
+
+- Auction times are rescheduled relative to your first visit, so there are live, upcoming and ended auctions. Auctions last 48 hours.
+- The schedule resets after 24 hours, which also clears your bids and purchases.
+- To bid, filter by the "Live" status, open a vehicle and enter at least the minimum shown.
+
+## What I built
+
+- **Inventory:** search by year, make, model, trim, VIN or lot; filters; sorting. Search, filters and sort are kept in the URL.
+- **Vehicle page:** photos, specs, condition grade and report, damage notes, dealership, location and the auction panel.
+- **Bidding:** a confirm step, then the current bid and bid count update in the list and on the vehicle page, and survive a refresh.
+- **Buy now:** offered while bidding is below the buy-now price, with its own confirm step.
+- **Trust:** salvage and rebuilt titles are flagged on cards and vehicle pages, with plain-language help for reserve, buy-now and grade.
+
+## Stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Virtual
+- **Backend:** none
+- **Database:** none; bids and purchases are kept in `localStorage`
+- **Tests and checks:** Vitest, oxlint
+
+| Folder | Contents |
+|---|---|
+| `src/domain/` | Auction rules as pure functions, with tests. The current time is passed in. |
+| `src/data/` | Loads `data/vehicles.json` |
+| `src/state/` | One store for bids and purchases |
+| `src/pages/`, `src/components/` | UI |
+
+## Assumptions and scope
+
+- **Audience:** the brief does not say who the buyer is. I assumed a consumer, not a dealer, which led to a photo card grid and plain-language help.
+- **Bidding:** live auctions only. The minimum is the starting bid, then the current bid plus $500. Any whole-dollar amount from there is accepted.
+- **Reserve:** the amount is never displayed, only whether it is met. Bids below it are accepted.
+- **Buy now:** completes the sale even if the reserve is higher. A bid at or above the buy-now price becomes a purchase at that price.
+- **No rivals:** other bidders are not simulated.
+- **Left out:** accounts, backend, payments, checkout, seller tools, proxy bidding, watchlists, notifications and end-to-end tests.
+
+## Notable decisions
+
+The full log, including what I rejected, is in [DECISIONS.md](DECISIONS.md). The plan I built from is in [PLAN.md](PLAN.md).
+
+- **Schedule in the app, not in the data.** The dataset's start times are all in the past and have no end time. The app places auctions around "now", giving vehicles with bids earlier starts, so no upcoming auction has bids. `data/vehicles.json` is never modified.
+- **Rules apart from the UI.** Bidding, status and filtering are pure functions that take the time as an argument, so they are easy to test.
+- **Check again on confirm.** An auction can end, or the price can change, while the confirm step is open.
+- **Guard against double-clicks.** Testing showed that a double-click on "Place bid" could land on "Confirm bid" and place the bid. The auction panel's buttons now share one short debounce.
+- **Hold the list still.** Cards keep their order while time passes, so they don't move under the buyer. The trade-off is that an ended auction can stay in place until the next search, filter or visit.
+- **Virtualized results.** Only cards near the screen are rendered. All data is still loaded and filtered in the browser.
+- **Show source data as written.** Four condition reports say "Salvage title." while `title_status` says otherwise. The warning badge follows `title_status` and the report is shown unchanged. That conflict should be caught where listings are created.
+
+### Known limitations
+
+- The reserve amount is in the data sent to the browser. A real platform would keep it on the server.
+- Bids are checked only in the browser and saved only there.
+- A browser that blocks storage, or has none left, is not handled.
+- A bid has no upper limit and cannot be retracted. The confirm step shows the amount.
+
+## Testing
+
+- **Unit tests** (`npm test`): schedule and status, minimum bid, reserve, buy now, saved activity, search, filter and sort, formatting and the click debounce. There are no component tests.
+- **Browser checks:** scripted with Playwright in Chromium at 320px, 375px and desktop widths. These are not part of the repo.
+- **Not tested:** a real phone, a screen reader, Safari or Firefox.
+
+## How I used AI
+
+I built this with Claude Code. I agreed a plan first, then ran one step at a time, reviewing and committing each. I checked its work with unit tests, type-checking, lint, browser runs and two code review passes. Questioning the results mattered: asking whether the buttons were debounced exposed the double-click bug that the first browser checks had missed.
+
+## Time spent
+
+About 2 hours 40 minutes of building, from the first commit to a working app. That excludes planning beforehand, and the Docker setup and this README afterwards. I ordered the work so the core was done first: rules, inventory, vehicle page, then bidding and buy now.
+
+## What I'd do with more time
+
+- **A server for bids:** validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
+- **Server-side search and paging,** instead of bundling every vehicle into the app. This would also fix the build's size warning.
+- **Integration tests** of the bid flow through the UI, and a pipeline that runs lint, tests and build on each push.
+- **Accessibility and device testing:** screen reader, real phones, Safari and Firefox.
+- **Buyer features:** tiered bid increments, a "my bids" list, a watchlist and outbid notifications.
