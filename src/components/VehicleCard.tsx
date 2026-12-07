@@ -3,7 +3,7 @@ import { formatDuration, formatMoney, formatOdometer } from '../domain/format'
 import { getPrice, type Listing } from '../domain/inventory'
 import { getEndTime } from '../domain/schedule'
 import { StatusBadge } from './StatusBadge'
-import { TitleWarning } from './TitleWarning'
+import { TitleBadge } from './TitleBadge'
 import { VehicleImage } from './VehicleImage'
 
 const reserveLabels: Record<ReserveStatus, string> = {
@@ -35,6 +35,9 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
         <div className="absolute top-2 left-2">
           <StatusBadge status={status} />
         </div>
+        <div className="absolute top-2 right-2">
+          <TitleBadge vehicle={vehicle} />
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -42,8 +45,6 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
           <h2 className="font-semibold">{name}</h2>
           <p className="text-sm text-slate-600">{vehicle.trim}</p>
         </div>
-
-        <TitleWarning vehicle={vehicle} />
 
         <div>
           <p className="text-sm text-slate-600">{getPriceLabel(listing)}</p>

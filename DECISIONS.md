@@ -9,7 +9,7 @@ Accepted 2026-12-07.
 - React, Vite, TypeScript, Tailwind, React Router, Vitest. No backend; state in `localStorage`.
 - Audience is **direct-to-consumer**. This is our assumption: the challenge doesn't say who the buyer is.
 - Clean marketplace look: light theme, photo card grid, one accent colour, status badges. Chosen over a dense dealer table and a dark theme.
-- Plain-language help for reserve, buy-now, condition grade and salvage/rebuilt titles.
+- Plain-language help for reserve, buy-now, and condition grade.
 
 ## Commit convention
 
@@ -68,8 +68,12 @@ Trade-off: original order is kept within each group, not between them.
 
 ## Trust and data quality
 
-- Salvage and rebuilt titles get a prominent warning on cards and detail.
-- 4 condition reports say "Salvage title" while `title_status` differs: show a "verify before bidding" notice.
+- Salvage and rebuilt titles get a prominent warning on cards and detail. On cards it is a badge over the top right of the photo, matching the status badge; on the detail page it is a full-width notice.
+- The warning is just "Salvage title" or "Rebuilt title", with no explanation, to keep it simple.
+- `title_status` is the source of truth for a vehicle's title.
+- Source data is shown as written: the app never hides or rewrites it.
+- **Data conflict, flagged:** 4 condition reports end with "Salvage title." while `title_status` says otherwise: lots A-0038 and B-0005 (rebuilt), C-0002 and D-0017 (clean). Both are shown, with no conflict notice, and the buyer uses their own judgment.
+- Validating this belongs where the listing is created, not in the front end. A real platform should reject or verify conflicting records there.
 - Photos are external placeholders: show a fallback image if one fails.
 
 ## Inventory
@@ -89,7 +93,7 @@ Trade-off: original order is kept within each group, not between them.
 - Price filters on what the card shows: the current bid, or the starting bid. Not the buy-now price.
 - "Buy now available" means it can be bought right now: live, with the bid below the buy-now price. Upcoming vehicles with a buy-now price are not included.
 - Price sorts both ways, on the current bid or the starting bid. Year is newest first, odometer lowest first, condition best first.
-- Cards also show the reserve status, and the title-conflict notice so those 4 vehicles don’t look clean in the list.
+- Cards also show the reserve status.
 - From 640px wide, sort sits to the right of the search box. On phones it sits beside the filter button with its label hidden, so search gets the full width.
 - From 1024px wide, filters are a sidebar on the left. Below that, they are behind a Show/Hide button.
 - Search and sort stay at the top while scrolling, with the sidebar or the filter button.

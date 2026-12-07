@@ -16,7 +16,7 @@ Confirmed
 - Audience: direct-to-consumer. State this as an assumption in the README, since the challenge does not say who the buyer is.
 
 ### Consumer-facing copy and trust
-- Plain-language help next to reserve, buy-now, condition grade (out of 5) and salvage/rebuilt title.
+- Plain-language help next to reserve, buy-now, and condition grade (out of 5).
 - Confirm steps state the amount and what happens next, and that no payment is taken.
 - Cards lead with price, status, condition grade and title warnings, because photos are placeholders.
 
@@ -50,7 +50,7 @@ Confirmed
 ### Detail
 - Photo gallery with fallback image, specs, condition grade and report, damage notes, dealership, location, bid panel.
 - Salvage and rebuilt titles get a prominent warning on card and detail.
-- Where the report says "Salvage title" but `title_status` differs (4 vehicles), show "Title information conflicts, verify before bidding".
+- `title_status` is the source of truth. Where the report says "Salvage title" but the field differs (4 vehicles), show the report as written, with no conflict notice. Checking listing data is not the front end's job; see `DECISIONS.md`.
 
 ## Non-goals
 Auth, backend, payments, checkout, seller or dealer tools, proxy/auto-bidding, simulated rival bidders, watchlists, notifications, tiered or seller-set increments, native app, end-to-end test suite.
