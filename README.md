@@ -102,7 +102,8 @@ The full log, including what I rejected, is in [DECISIONS.md](DECISIONS.md). The
 
 - **Unit tests** (`npm test`): schedule and status, minimum bid, reserve, buy now, saved activity, search, filter and sort, formatting and the click debounce. There are no component tests.
 - **Browser checks:** scripted with Playwright in Chromium at 320px, 375px and desktop widths. These are not part of the repo.
-- **Not tested:** a real phone, a screen reader, Safari or Firefox.
+- **Real phone:** tried by hand, where it looked and worked as expected.
+- **Not tested:** a screen reader. The scripted checks did not cover Safari or Firefox.
 
 ## How I used AI
 
@@ -116,9 +117,11 @@ About 3 hours 30 minutes, excluding planning beforehand. The core app took about
 
 - **Support for US and other markets:** locale, currency, distance unit, province or state, bid increment and data source are now fixed to the Canadian data. I would make them one configuration per market.
 - **Auction rules as data:** duration, bid increment, buy-now rules and what buyers see about the reserve would come with each auction from the server, not from constants in the app, because sellers and sale types differ.
-- **A server for bids:** validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
+- **A backend** to hold the data and run sensitive operations: validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
+- **User accounts and payments,** with the rest of what a real marketplace needs, such as authentication and checkout.
+- **Pipelines and PR gating:** lint, tests and build run on every pull request, and must pass, with review, before merging.
 - **Server-side search and paging,** instead of bundling every vehicle into the app. This would also fix the build's size warning.
-- **Integration tests** of the bid flow through the UI, and a pipeline that runs lint, tests and build on each push.
+- **Integration tests** of the bid flow through the UI.
 - **Icons:** I would add an icon library, my preference being Font Awesome, to give listings more depth and make details such as location, odometer and time left quicker to scan.
-- **Accessibility and device testing:** screen reader, real phones, Safari and Firefox.
+- **Accessibility and device testing:** a screen reader, more phones, Safari and Firefox.
 - **Buyer features:** tiered bid increments, a watchlist and outbid notifications.

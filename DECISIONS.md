@@ -147,7 +147,7 @@ This is likely a configuration decision on the auctioneer's side, set per market
 
 ## Polish and mobile check
 
-- Checked in a desktop browser sized to 320px, 375px and 1280px, with no console errors or warnings. Not tried on a real phone or with a screen reader.
+- Checked in a desktop browser sized to 320px, 375px and 1280px, with no console errors or warnings. Not tried with a screen reader. A real phone was tried later (see "Not yet verified").
 - The grid keeps its measured row heights while a vehicle page is open. Without them, Back landed a few hundred pixels from where the buyer was.
 - A card button's "bid" or "buy now" request is forgotten once acted on, so a refresh doesn't reopen the confirm step.
 - Unknown addresses show "Page not found". The tab is named after the vehicle being viewed.
@@ -220,10 +220,10 @@ About 3h 37m from the first commit (11:23) to 15:30 on 2026-12-07, less a 30-min
 
 ## Not yet verified
 
-- A real phone, including double-taps.
 - A screen reader.
-- Safari and Firefox: browser checks used Chromium only.
-- A clone from GitHub. A local clone was installed, tested, built and run, with and without Docker.
+- Safari and Firefox: scripted browser checks used Chromium only.
+
+Since verified: tried by hand on a real phone on 2026-12-07; it looked and worked as expected.
 
 ## README
 
@@ -232,14 +232,16 @@ About 3h 37m from the first commit (11:23) to 15:30 on 2026-12-07, less a 30-min
 
 ## Before submitting
 
-- Push: GitHub does not have the latest commits until then.
-- Clone from GitHub, run it by following the README, and check that the reader has access.
+- Done: pushed, and a clone from GitHub, made without credentials, was installed, tested, built and run, with and without Docker.
 
 ## Revisit if time allows
 
 - Tiered bid increments.
 - Market configuration, so the app works for US data (below).
 - Other configuration (below).
+- Pipelines and PR gating: lint, tests and build on every pull request, required to pass, with review, before merging.
+- A backend to hold the data and run sensitive operations, including bids, purchases and the reserve.
+- What any real marketplace needs: user accounts, authentication, payment processing and checkout.
 - Icons from a library, preferably Font Awesome (a personal preference), to add depth to listings and make details quicker to scan. Icons would sit alongside the text, not replace it.
 
 ## Market configuration (considered, not built)
