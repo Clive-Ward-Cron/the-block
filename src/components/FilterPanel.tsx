@@ -9,6 +9,9 @@ const listFilters = [
   { key: 'make', label: 'Make' },
   { key: 'trim', label: 'Trim' },
   { key: 'bodyStyle', label: 'Body style' },
+  { key: 'fuelType', label: 'Fuel type' },
+  { key: 'transmission', label: 'Transmission' },
+  { key: 'drivetrain', label: 'Drivetrain' },
   { key: 'province', label: 'Province' },
   { key: 'titleStatus', label: 'Title' },
 ] as const

@@ -27,6 +27,9 @@ export const filterOptions = {
   bodyStyle: optionsFrom(vehicles.map((vehicle) => vehicle.body_style), capitalize),
   province: optionsFrom(vehicles.map((vehicle) => vehicle.province)),
   titleStatus: optionsFrom(vehicles.map((vehicle) => vehicle.title_status), capitalize),
+  fuelType: optionsFrom(vehicles.map((vehicle) => vehicle.fuel_type), capitalize),
+  transmission: optionsFrom(vehicles.map((vehicle) => vehicle.transmission), capitalize),
+  drivetrain: optionsFrom(vehicles.map((vehicle) => vehicle.drivetrain)),
 }
 
 const trimsByMake = new Map<string, string[]>()

@@ -30,6 +30,9 @@ export interface InventoryQuery {
   bodyStyle: string[]
   province: string[]
   titleStatus: string[]
+  fuelType: string[]
+  transmission: string[]
+  drivetrain: string[]
   year: Range
   odometer: Range
   price: Range
@@ -89,7 +92,17 @@ function isInRange(value: number, { min, max }: Range): boolean {
 
 /** How many filters are in use. Search and sort don't count. */
 export function countActiveFilters(query: InventoryQuery): number {
-  const lists = [query.status, query.make, query.trim, query.bodyStyle, query.province, query.titleStatus]
+  const lists = [
+    query.status,
+    query.make,
+    query.trim,
+    query.bodyStyle,
+    query.province,
+    query.titleStatus,
+    query.fuelType,
+    query.transmission,
+    query.drivetrain,
+  ]
   const ranges = [query.year, query.odometer, query.price, query.condition]
   return [
     ...lists.map((list) => list.length > 0),
@@ -110,6 +123,9 @@ export function queryListings(listings: Listing[], query: InventoryQuery): Listi
       isSelected(query.bodyStyle, vehicle.body_style) &&
       isSelected(query.province, vehicle.province) &&
       isSelected(query.titleStatus, vehicle.title_status) &&
+      isSelected(query.fuelType, vehicle.fuel_type) &&
+      isSelected(query.transmission, vehicle.transmission) &&
+      isSelected(query.drivetrain, vehicle.drivetrain) &&
       isInRange(vehicle.year, query.year) &&
       isInRange(vehicle.odometer_km, query.odometer) &&
       isInRange(getListingPrice(listing), query.price) &&

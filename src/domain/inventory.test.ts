@@ -13,6 +13,9 @@ const everything: InventoryQuery = {
   bodyStyle: [],
   province: [],
   titleStatus: [],
+  fuelType: [],
+  transmission: [],
+  drivetrain: [],
   year: open,
   odometer: open,
   price: open,
@@ -75,6 +78,24 @@ describe('the "your bids" filter', () => {
 
   it('counts as an active filter', () => {
     expect(countActiveFilters({ ...everything, yourBids: true })).toBe(1)
+  })
+})
+
+describe('the fuel, transmission and drivetrain filters', () => {
+  const listings = [
+    listing('gas', 1, 'live'),
+    listing('electric', 2, 'live', { fuel_type: 'electric', transmission: 'single-speed' }),
+    listing('rear', 3, 'live', { drivetrain: 'RWD', transmission: 'manual' }),
+  ]
+
+  it.each<[Partial<InventoryQuery>, string[]]>([
+    [{ fuelType: ['electric'] }, ['electric']],
+    [{ transmission: ['manual', 'single-speed'] }, ['electric', 'rear']],
+    [{ drivetrain: ['RWD'] }, ['rear']],
+    [{ drivetrain: ['AWD'], transmission: ['automatic'] }, ['gas']],
+  ])('filters by %o', (query, expected) => {
+    expect(ids(listings, query)).toEqual(expected)
+    expect(countActiveFilters({ ...everything, ...query })).toBe(Object.keys(query).length)
   })
 })
 

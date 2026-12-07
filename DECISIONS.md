@@ -91,7 +91,7 @@ This is likely a configuration decision on the auctioneer's side, set per market
 - Search, filters and sort live in the URL. Changes replace the history entry, so typing doesn’t fill up Back.
 - Default sort is ending soonest: open auctions by end time, then ended ones, most recent first.
 - Which cards show, and their order, stay fixed while time passes (`src/pages/useStableResults.ts`). They are worked out again on a search, filter or sort change, a bid or purchase, or when the page is opened again. Countdowns and statuses stay current. Trade-off: an auction that ends can stay near the top, or in a "Live" filter, until then.
-- Status, make, trim, body style, province and title are multi-select: any selected value matches, and different filters combine.
+- Status, make, trim, body style, fuel type, transmission, drivetrain, province and title are multi-select: any selected value matches, and different filters combine.
 - Multi-select is a list of checkboxes that opens in place, so a scrolling filter panel can't clip it. The native `<select multiple>` needs Ctrl-click on desktop, and a UI library was not worth a dependency.
 - Trim options narrow to the selected makes, because there are 79 trims.
 - Filter choices and slider ranges are built once at app start (`src/data/catalog.ts`), since the dataset never changes. In production a backend and vehicle catalog database would supply them.
