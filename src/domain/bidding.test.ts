@@ -17,8 +17,11 @@ describe('getReserveStatus', () => {
     expect(getReserveStatus(makeVehicle())).toBe('none')
   })
 
-  it('is not met with no bids or a lower bid', () => {
-    expect(getReserveStatus(makeVehicle({ reserve_price: 15000 }))).toBe('not-met')
+  it('says there are no bids before the first one', () => {
+    expect(getReserveStatus(makeVehicle({ reserve_price: 15000 }))).toBe('no-bids')
+  })
+
+  it('is not met with a lower bid', () => {
     expect(getReserveStatus(makeVehicle({ reserve_price: 15000, current_bid: 14999 }))).toBe('not-met')
   })
 

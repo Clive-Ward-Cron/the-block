@@ -73,7 +73,7 @@ The build warns that one chunk is over 500 kB. That is the bundled vehicle data;
 
 - **Audience:** the brief does not say who the buyer is. I assumed a consumer, not a dealer, which led to a photo card grid and plain-language help.
 - **Bidding:** live auctions only. The minimum is the starting bid, then the current bid plus $500. Any whole-dollar amount from there is accepted.
-- **Reserve:** the amount is never displayed, only whether it is met. Bids below it are accepted.
+- **Reserve:** the amount is never displayed. The buyer sees "Has reserve" before any bid, then whether it is met, so they know if leading would mean a sale. Bids below it are accepted. What to reveal is likely the auctioneer's choice: see [DECISIONS.md](DECISIONS.md#reserve).
 - **Buy now:** completes the sale even if the reserve is higher. A bid at or above the buy-now price becomes a purchase at that price.
 - **No rivals:** other bidders are not simulated.
 - **Left out:** accounts, backend, payments, checkout, seller tools, proxy bidding, watchlists, notifications and end-to-end tests.
@@ -114,7 +114,7 @@ About 3 hours 30 minutes, excluding planning beforehand. The core app took about
 ## What I'd do with more time
 
 - **Support for US and other markets:** locale, currency, distance unit, province or state, bid increment and data source are now fixed to the Canadian data. I would make them one configuration per market.
-- **Auction rules as data:** duration, bid increment and buy-now rules would come with each auction from the server, not from constants in the app, because sellers and sale types differ.
+- **Auction rules as data:** duration, bid increment, buy-now rules and what buyers see about the reserve would come with each auction from the server, not from constants in the app, because sellers and sale types differ.
 - **A server for bids:** validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
 - **Server-side search and paging,** instead of bundling every vehicle into the app. This would also fix the build's size warning.
 - **Integration tests** of the bid flow through the UI, and a pipeline that runs lint, tests and build on each push.

@@ -10,6 +10,7 @@ import { TimeText } from './TimeText'
 
 const reserveHelp: Record<ReserveStatus, string> = {
   none: 'The seller has not set a minimum sale price.',
+  'no-bids': 'The seller has a minimum sale price.',
   met: 'Bidding has reached the seller’s minimum sale price.',
   'not-met': 'The seller has a minimum sale price that bidding has not reached.',
 }

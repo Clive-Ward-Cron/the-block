@@ -7,13 +7,14 @@ export function getMinimumBid(vehicle: Vehicle): number {
   return vehicle.current_bid + BID_INCREMENT
 }
 
-export type ReserveStatus = 'none' | 'met' | 'not-met'
+/** 'no-bids' means there is a reserve, but no bid to compare with it yet. */
+export type ReserveStatus = 'none' | 'no-bids' | 'met' | 'not-met'
 
 /** The reserve amount is never shown, only this status. */
 export function getReserveStatus(vehicle: Vehicle): ReserveStatus {
   if (vehicle.reserve_price === null) return 'none'
-  if (vehicle.current_bid !== null && vehicle.current_bid >= vehicle.reserve_price) return 'met'
-  return 'not-met'
+  if (vehicle.current_bid === null) return 'no-bids'
+  return vehicle.current_bid >= vehicle.reserve_price ? 'met' : 'not-met'
 }
 
 export function canBuyNow(vehicle: Vehicle, status: AuctionStatus): boolean {

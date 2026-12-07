@@ -7,6 +7,7 @@ import type { Vehicle } from '../domain/types'
 
 export const reserveLabels: Record<ReserveStatus, string> = {
   none: 'No reserve',
+  'no-bids': 'Has reserve',
   met: 'Reserve met',
   'not-met': 'Reserve not met',
 }

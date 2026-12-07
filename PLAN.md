@@ -34,7 +34,7 @@ Confirmed
 - Minimum: starting bid if no bids, else current bid + $500. Any whole-dollar amount at or above it.
 - Confirm step, then current bid and bid count update in list and detail, and survive refresh.
 - The buyer may raise their own bid. No competing bidders are simulated.
-- Reserve amount is never shown: "Reserve met", "Reserve not met" or "No reserve".
+- Reserve amount is never shown: "Has reserve" (no bids yet), "Reserve met", "Reserve not met" or "No reserve".
 - Ended with buyer as high bidder: "You won" if reserve met or none, otherwise "Reserve not met".
 
 ### Buy-now

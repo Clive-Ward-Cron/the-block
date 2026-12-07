@@ -54,10 +54,19 @@ Trade-off: original order is kept within each group, not between them.
 
 ## Reserve
 
-- The amount is never displayed: "Reserve met", "Reserve not met" or "No reserve".
+- The amount is never displayed: "Has reserve" (no bids yet), "Reserve met", "Reserve not met" or "No reserve".
+- "Has reserve" replaces "Reserve not met" when there are no bids, which read like a failure, even before bidding had opened.
 - Bids below the reserve are accepted.
 - Ended with the buyer as high bidder: "You won" if the reserve was met or there is none, otherwise "Reserve not met".
 - Limitation: the reserve is visible in client-side data. A real platform would check it on the server.
+
+Should the status be shown at all? We show it, for these reasons and with these costs:
+- The buyer knows whether leading would mean a sale, instead of finding out at the end.
+- "Reserve met" can encourage competition, but "not met" may put some buyers off.
+- A buyer can find the reserve roughly by bidding until the status changes. Each try is a real bid, and the confirm step does not preview the result.
+- Other options: say only that a reserve exists, or show nothing until the auction ends.
+
+This is likely a configuration decision on the auctioneer's side, set per marketplace, sale or auction and sent by the server. The app does not offer it.
 
 ## Buy-now
 
@@ -200,7 +209,7 @@ For the walkthrough.
 
 ## Time spent
 
-About 3h 28m from the first commit (11:23) to 15:21 on 2026-12-07, less a 30-minute lunch. The core app was done at 14:34, after about 2h 41m; Docker, the README, visual refinements and configuration notes came after. This excludes any planning before the first commit.
+About 3h 34m from the first commit (11:23) to 15:27 on 2026-12-07, less a 30-minute lunch. The core app was done at 14:34, after about 2h 41m; Docker, the README, visual refinements and configuration notes came after. This excludes any planning before the first commit.
 
 ## Not yet verified
 
@@ -240,7 +249,7 @@ With more time:
 
 No configuration system: nothing needs to change today, and unused settings make the code harder to explain. Who would change a value decides where it belongs.
 
-- **Auction rules are data, not app configuration:** duration, bid increment, and buy-now and reserve behaviour. The server would send them with each auction, and `getMinimumBid` would read the increment from it instead of `BID_INCREMENT`.
+- **Auction rules are data, not app configuration:** duration, bid increment, buy-now behaviour, and reserve behaviour, including what buyers are told about it. The server would send them with each auction, and `getMinimumBid` would read the increment from it instead of `BID_INCREMENT`.
 - **Product choices** would be operator settings or feature flags: countdown thresholds, default sort, whether buy now is offered.
 - **Branding** would have one definition: the name is repeated in the header, tab titles and `index.html`. Colours are already central in `src/index.css`.
 - **Not configuration:** the demo's schedule windows and 24-hour reset go away with real auction times. Debounce, clock tick and grid tuning stay as constants beside their code.
