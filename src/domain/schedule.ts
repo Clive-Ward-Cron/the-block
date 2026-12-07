@@ -36,9 +36,12 @@ export function scheduleStartTimes(vehicles: Vehicle[], anchor: number): Map<str
   return startTimes
 }
 
-/** True once the saved "now" is too old and the schedule, bids and purchases should reset. */
+/**
+ * True once the saved "now" is too old and the schedule, bids and purchases should reset.
+ * A time in the future can only be a bad value, so it resets too.
+ */
 export function isScheduleExpired(anchor: number, now: number): boolean {
-  return now - anchor >= SCHEDULE_LIFETIME
+  return anchor > now || now - anchor >= SCHEDULE_LIFETIME
 }
 
 export function getEndTime(startsAt: number): number {

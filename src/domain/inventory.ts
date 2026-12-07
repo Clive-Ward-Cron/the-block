@@ -7,6 +7,10 @@ export interface Listing {
   vehicle: Vehicle
   startsAt: number
   status: AuctionStatus
+  /** The buyer placed the current bid. */
+  isHighBidder?: boolean
+  /** Set once the buyer has bought the vehicle. */
+  purchasePrice?: number
 }
 
 export type Sort = 'ending' | 'price-low' | 'price-high' | 'year' | 'odometer' | 'condition'
@@ -39,6 +43,11 @@ export function getPrice(vehicle: Vehicle): number {
   return vehicle.current_bid ?? vehicle.starting_bid
 }
 
+/** The price shown for a listing, which is the purchase price once it is sold. */
+export function getListingPrice({ vehicle, purchasePrice }: Listing): number {
+  return purchasePrice ?? getPrice(vehicle)
+}
+
 /** Every word of the search must appear in the year, make, model, trim, VIN or lot. */
 export function matchesSearch(vehicle: Vehicle, search: string): boolean {
   const { year, make, model, trim, vin, lot } = vehicle
@@ -60,8 +69,8 @@ function compareEnding(a: Listing, b: Listing): number {
 
 const comparators: Record<Sort, (a: Listing, b: Listing) => number> = {
   ending: compareEnding,
-  'price-low': (a, b) => getPrice(a.vehicle) - getPrice(b.vehicle),
-  'price-high': (a, b) => getPrice(b.vehicle) - getPrice(a.vehicle),
+  'price-low': (a, b) => getListingPrice(a) - getListingPrice(b),
+  'price-high': (a, b) => getListingPrice(b) - getListingPrice(a),
   year: (a, b) => b.vehicle.year - a.vehicle.year,
   odometer: (a, b) => a.vehicle.odometer_km - b.vehicle.odometer_km,
   condition: (a, b) => b.vehicle.condition_grade - a.vehicle.condition_grade,
@@ -88,8 +97,9 @@ export function countActiveFilters(query: InventoryQuery): number {
 }
 
 export function queryListings(listings: Listing[], query: InventoryQuery): Listing[] {
-  const matches = listings.filter(
-    ({ vehicle, status }) =>
+  const matches = listings.filter((listing) => {
+    const { vehicle, status } = listing
+    return (
       matchesSearch(vehicle, query.search) &&
       isSelected(query.status, status) &&
       isSelected(query.make, vehicle.make) &&
@@ -99,9 +109,10 @@ export function queryListings(listings: Listing[], query: InventoryQuery): Listi
       isSelected(query.titleStatus, vehicle.title_status) &&
       isInRange(vehicle.year, query.year) &&
       isInRange(vehicle.odometer_km, query.odometer) &&
-      isInRange(getPrice(vehicle), query.price) &&
+      isInRange(getListingPrice(listing), query.price) &&
       isInRange(vehicle.condition_grade, query.condition) &&
-      (!query.buyNow || canBuyNow(vehicle, status)),
-  )
+      (!query.buyNow || canBuyNow(vehicle, status))
+    )
+  })
   return matches.sort(comparators[query.sort])
 }

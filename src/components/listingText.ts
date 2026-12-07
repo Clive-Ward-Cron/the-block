@@ -1,5 +1,5 @@
 // Wording shared by the inventory card and the detail page, so the two always agree.
-import type { ReserveStatus } from '../domain/bidding'
+import { getBuyerOutcome, type ReserveStatus } from '../domain/bidding'
 import { formatDuration } from '../domain/format'
 import type { Listing } from '../domain/inventory'
 import { getEndTime } from '../domain/schedule'
@@ -16,8 +16,19 @@ export function getVehicleName({ year, make, model }: Vehicle): string {
 }
 
 export function getPriceLabel({ vehicle, status }: Listing): string {
+  if (status === 'sold') return 'Purchase price'
   if (vehicle.current_bid === null) return 'Starting bid'
   return status === 'ended' ? 'Final bid' : 'Current bid'
+}
+
+/** Where the buyer stands on this vehicle, or null if they are not involved. */
+export function getBuyerStanding({ vehicle, status, isHighBidder = false }: Listing): string | null {
+  if (status === 'live') return isHighBidder ? 'You are the high bidder' : null
+  if (status === 'sold') return 'Sold to you'
+  if (status !== 'ended') return null
+  const outcome = getBuyerOutcome(vehicle, isHighBidder)
+  if (outcome === null) return null
+  return outcome === 'won' ? 'You won' : 'Reserve not met'
 }
 
 export function getBidCountText(count: number): string {

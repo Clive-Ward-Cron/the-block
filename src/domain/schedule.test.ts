@@ -77,4 +77,8 @@ describe('isScheduleExpired', () => {
     expect(isScheduleExpired(NOW, NOW + SCHEDULE_LIFETIME - 1)).toBe(false)
     expect(isScheduleExpired(NOW, NOW + SCHEDULE_LIFETIME)).toBe(true)
   })
+
+  it('rejects a saved time in the future', () => {
+    expect(isScheduleExpired(NOW + 1, NOW)).toBe(true)
+  })
 })

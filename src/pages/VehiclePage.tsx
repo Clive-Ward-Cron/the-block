@@ -7,7 +7,7 @@ import { TitleWarning } from '../components/TitleWarning'
 import { useNow } from '../components/useNow'
 import { VehicleDetails } from '../components/VehicleDetails'
 import { vehicles } from '../data/vehicles'
-import { getListing } from '../state/schedule'
+import { getListing, useActivity } from '../state/store'
 
 const backClassName = 'inline-flex h-11 items-center text-sm font-medium text-accent underline'
 
@@ -32,6 +32,8 @@ function BackToInventory() {
 
 export function VehiclePage() {
   const { id } = useParams()
+  const location = useLocation()
+  const activity = useActivity()
   const now = useNow()
 
   // Without this the page opens at the list's scroll position.
@@ -70,7 +72,12 @@ export function VehiclePage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr]">
         <PhotoGallery key={vehicle.id} images={vehicle.images} name={name} />
         <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <BidPanel key={vehicle.id} listing={getListing(vehicle, now)} now={now} />
+          <BidPanel
+            key={vehicle.id}
+            listing={getListing(vehicle, now, activity)}
+            now={now}
+            action={location.state?.action}
+          />
         </div>
         <VehicleDetails vehicle={vehicle} />
       </div>

@@ -5,16 +5,17 @@ import { useNow } from '../components/useNow'
 import { VehicleGrid } from '../components/VehicleGrid'
 import { vehicles } from '../data/vehicles'
 import { countActiveFilters, queryListings } from '../domain/inventory'
-import { getListing } from '../state/schedule'
+import { getListing, useActivity } from '../state/store'
 import { sortOptions, useInventoryQuery } from './useInventoryQuery'
 
 export function InventoryPage() {
   const now = useNow()
+  const activity = useActivity()
   const { query, updateParams, clearFilters } = useInventoryQuery()
   // Only matters on small screens; filters are always visible on larger ones.
   const [filtersOpen, setFiltersOpen] = useState(false)
 
-  const listings = vehicles.map((vehicle) => getListing(vehicle, now))
+  const listings = vehicles.map((vehicle) => getListing(vehicle, now, activity))
   const results = queryListings(listings, query)
 
   const activeFilterCount = countActiveFilters(query)

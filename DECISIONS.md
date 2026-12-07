@@ -103,7 +103,7 @@ Trade-off: original order is kept within each group, not between them.
 - With a real dataset the strategy would change to fit the data: likely windowing the data itself in both directions (fetching ahead and dropping what is far behind), not just the rendered rows.
 - Real pagination from a backend, with server-side search, filtering and sorting, is an option if it makes sense for the product.
 - Trade-off: the browser's find-in-page only sees rendered cards. Search covers it.
-- Live cards have Bid and, where allowed, Buy now buttons. They do nothing until step 5.
+- Live cards have Bid and, where allowed, Buy now buttons.
 - Cut: code splitting. The bundled vehicle data puts the build just over Vite’s 500 kB warning.
 - The 24-hour schedule reset is checked on page load, not while a tab stays open.
 
@@ -112,10 +112,25 @@ Trade-off: original order is kept within each group, not between them.
 - Small screens stack photos, auction panel, then details. From 1024px the auction panel is a sticky column on the right.
 - The whole card opens the vehicle. The link is on the name and stretched over the card, so the Bid and Buy now buttons stay separate.
 - "Back to inventory" goes back in history when the buyer came from the list, keeping filters and scroll position. On a direct visit it links to the list.
-- The bid form and buy-now button are placeholders until step 5. Pressing them says nothing was placed or bought, so they never look like they worked.
 - Upcoming auctions show the buy-now price on cards and detail, so buyers can plan, but no button until the auction is live. Ended auctions, and live ones where bidding has reached the price, don't show it.
-- "You won" is not shown yet: it needs the buyer's bids, which arrive in step 5.
 - The grade help only says the scale is out of 5 and higher is better. The data doesn't say how it is graded.
+
+## Bidding and buy-now behaviour
+
+- Card buttons open the vehicle page rather than acting from the list, so the buyer sees condition and title warnings first, and there is only one bidding form. Bid focuses the amount field; Buy now opens its confirm step.
+- The confirm step replaces the form in the auction panel, not a pop-up. Focus moves to it, not to its button, so a repeated Enter can't confirm.
+- Confirm text does not say whether the amount would meet the reserve, so the reserve can't be probed without bidding.
+- The bid or purchase is checked again on confirm, against the current time and bids.
+- The source data is never changed: saved bids and purchases are applied on top of it (`src/domain/activity.ts`).
+- Saved activity records which schedule it belongs to, so a schedule reset discards it.
+- Other open tabs pick up changes through the browser's `storage` event.
+- A sold vehicle shows and sorts by its purchase price, and drops the reserve status.
+- If an auction ends while the confirm step is open, the panel switches to the ended state and nothing is placed.
+- The auction panel's buttons share one 500ms debounce (`src/domain/debounce.ts`). Found in testing: double-clicking "Place bid" could place the bid, because the second click landed on "Confirm bid". Debouncing each button separately would not stop that.
+- Saved data is checked when read. Unreadable or wrongly shaped activity is ignored, and a bad saved time (not a number, or in the future) starts a new schedule. Hand-written checks, not Zod: one small shape did not justify a dependency.
+- Cut: a browser that blocks storage altogether, or has none left, is not handled.
+- Cut: no way to retract a bid or undo a purchase, and no list of "my bids". The status filter's "Sold" finds purchases.
+- Cut: no upper limit on a bid. The confirm step shows the amount.
 
 ## Revisit if time allows
 

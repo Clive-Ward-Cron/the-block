@@ -1,9 +1,9 @@
-import { canBuyNow, getMinimumBid, getReserveStatus, type ReserveStatus } from '../domain/bidding'
+import { canBuyNow, evaluateBid, getMinimumBid, getReserveStatus, type ReserveStatus } from '../domain/bidding'
 import { formatMoney } from '../domain/format'
-import { getPrice, type Listing } from '../domain/inventory'
+import { getListingPrice, type Listing } from '../domain/inventory'
 import type { Vehicle } from '../domain/types'
 import { BidActions } from './BidActions'
-import { getBidCountText, getPriceLabel, getTimeText, reserveLabels } from './listingText'
+import { getBidCountText, getBuyerStanding, getPriceLabel, getTimeText, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
 
 const reserveHelp: Record<ReserveStatus, string> = {
@@ -21,10 +21,20 @@ function getOutcomeText(vehicle: Vehicle): string {
   return 'Bidding has closed on this vehicle.'
 }
 
+interface Props {
+  listing: Listing
+  now: number
+  /** What the buyer pressed on the inventory card, if that is how they got here. */
+  action?: 'bid' | 'buy-now'
+}
+
 /** Price, auction state and the ways to bid or buy. */
-export function BidPanel({ listing, now }: { listing: Listing; now: number }) {
+export function BidPanel({ listing, now, action }: Props) {
   const { vehicle, status } = listing
+  const standing = getBuyerStanding(listing)
   const reserve = getReserveStatus(vehicle)
+  // The reserve no longer matters on a sold vehicle, and an unmet one may already be the buyer's standing.
+  const showReserve = status !== 'sold' && standing !== reserveLabels[reserve]
   const buyNowPrice = canBuyNow(vehicle, status) ? vehicle.buy_now_price : null
 
   return (
@@ -36,17 +46,26 @@ export function BidPanel({ listing, now }: { listing: Listing; now: number }) {
 
       <div>
         <p className="text-sm text-slate-600">{getPriceLabel(listing)}</p>
-        <p className="text-3xl font-bold tabular-nums">{formatMoney(getPrice(vehicle))}</p>
+        <p className="text-3xl font-bold tabular-nums">{formatMoney(getListingPrice(listing))}</p>
         <p className="text-sm text-slate-600">
           {getBidCountText(vehicle.bid_count)}
           {vehicle.current_bid !== null && `, starting bid was ${formatMoney(vehicle.starting_bid)}`}
         </p>
       </div>
 
-      <div className="border-t border-slate-200 pt-3 text-sm">
-        <p className="font-semibold">{reserveLabels[reserve]}</p>
-        {status !== 'ended' && <p className="text-slate-600">{reserveHelp[reserve]}</p>}
-      </div>
+      {/* Always present, so screen readers announce it when the text appears. */}
+      <p role="status" className="font-semibold text-accent empty:hidden">
+        {standing}
+      </p>
+
+      {status === 'sold' && <p className="text-sm">Bidding is closed on this vehicle. No payment was taken.</p>}
+
+      {showReserve && (
+        <div className="border-t border-slate-200 pt-3 text-sm">
+          <p className="font-semibold">{reserveLabels[reserve]}</p>
+          {status !== 'ended' && <p className="text-slate-600">{reserveHelp[reserve]}</p>}
+        </div>
+      )}
 
       {status === 'upcoming' && vehicle.buy_now_price !== null && (
         <div className="border-t border-slate-200 pt-3 text-sm">
@@ -57,7 +76,15 @@ export function BidPanel({ listing, now }: { listing: Listing; now: number }) {
 
       {status === 'upcoming' && <p className="text-sm">Bidding opens when the auction starts.</p>}
       {status === 'ended' && <p className="text-sm">{getOutcomeText(vehicle)}</p>}
-      {status === 'live' && <BidActions minimumBid={getMinimumBid(vehicle)} buyNowPrice={buyNowPrice} />}
+      {status === 'live' && (
+        <BidActions
+          vehicleId={vehicle.id}
+          minimumBid={getMinimumBid(vehicle)}
+          buyNowPrice={buyNowPrice}
+          evaluate={(amount) => evaluateBid(vehicle, amount, status)}
+          action={action}
+        />
+      )}
     </section>
   )
 }

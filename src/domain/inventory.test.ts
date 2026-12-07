@@ -99,6 +99,13 @@ describe('queryListings', () => {
     expect(ids(listings, { price: { min: 20000, max: 30000 } })).toEqual(['live', 'upcoming'])
   })
 
+  it('filters and sorts a sold vehicle on its purchase price', () => {
+    const sold = { ...listing('sold', 1, 'sold', { current_bid: 5000 }), purchasePrice: 25000 }
+    const all = [sold, listing('live', 2, 'live', { current_bid: 20000 })]
+    expect(ids(all, { sort: 'price-high' })).toEqual(['sold', 'live'])
+    expect(ids(all, { price: { min: 25000, max: null } })).toEqual(['sold'])
+  })
+
   it('filters by trim', () => {
     const trims = [listing('sport', 1, 'live', { trim: 'Sport' }), listing('base', 2, 'live', { trim: 'Base' })]
     expect(ids(trims, { trim: ['Base'] })).toEqual(['base'])

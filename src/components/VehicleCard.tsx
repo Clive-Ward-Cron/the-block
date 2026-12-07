@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { canBuyNow, getReserveStatus } from '../domain/bidding'
 import { formatMoney, formatOdometer } from '../domain/format'
-import { getPrice, type Listing } from '../domain/inventory'
-import { getBidCountText, getPriceLabel, getTimeText, getVehicleName, reserveLabels } from './listingText'
+import { getListingPrice, type Listing } from '../domain/inventory'
+import { getBidCountText, getBuyerStanding, getPriceLabel, getTimeText, getVehicleName, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
 import { TitleBadge } from './TitleBadge'
 import { VehicleImage } from './VehicleImage'
@@ -11,6 +11,10 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
   const { vehicle, status } = listing
   const name = getVehicleName(vehicle)
   const { bid_count, buy_now_price } = vehicle
+  const standing = getBuyerStanding(listing)
+  const reserveLabel = reserveLabels[getReserveStatus(vehicle)]
+  // Left out once sold, and when the buyer's standing already says it.
+  const showReserve = status !== 'sold' && standing !== reserveLabel
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
@@ -37,12 +41,12 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
 
         <div>
           <p className="text-sm text-slate-600">{getPriceLabel(listing)}</p>
-          <p className="text-2xl font-bold tabular-nums">{formatMoney(getPrice(vehicle))}</p>
+          <p className="text-2xl font-bold tabular-nums">{formatMoney(getListingPrice(listing))}</p>
           <p className="text-sm text-slate-600">
             {getBidCountText(bid_count)}
-            {', '}
-            {reserveLabels[getReserveStatus(vehicle)].toLowerCase()}
+            {showReserve && `, ${reserveLabel.toLowerCase()}`}
           </p>
+          {standing && <p className="text-sm font-semibold text-accent">{standing}</p>}
           {status === 'upcoming' && buy_now_price !== null && (
             <p className="text-sm font-medium">Buy now price {formatMoney(buy_now_price)} once live</p>
           )}
@@ -65,25 +69,27 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
             <dd className="text-right">{vehicle.lot}</dd>
           </dl>
 
-          {/* Bidding and buying are not wired up yet: that is plan step 5. */}
+          {/* Bidding happens on the vehicle page, where the buyer can see its condition first. */}
           {status === 'live' && (
             <div className="relative z-10 flex flex-wrap gap-2">
               {/* z-10 keeps these above the card-wide link. */}
-              <button
-                type="button"
+              <Link
+                to={`/vehicles/${vehicle.id}`}
+                state={{ fromInventory: true, action: 'bid' }}
                 aria-label={`Bid on ${name}`}
-                className="h-12 flex-1 rounded-md bg-accent px-4 font-semibold text-white"
+                className="flex h-12 flex-1 items-center justify-center rounded-md bg-accent px-4 font-semibold text-white"
               >
                 Bid
-              </button>
+              </Link>
               {buy_now_price !== null && canBuyNow(vehicle, status) && (
-                <button
-                  type="button"
+                <Link
+                  to={`/vehicles/${vehicle.id}`}
+                  state={{ fromInventory: true, action: 'buy-now' }}
                   aria-label={`Buy now ${formatMoney(buy_now_price)}: ${name}`}
-                  className="h-12 flex-1 rounded-md border-2 border-accent px-3 font-semibold whitespace-nowrap text-accent"
+                  className="flex h-12 flex-1 items-center justify-center rounded-md border-2 border-accent px-3 font-semibold whitespace-nowrap text-accent"
                 >
                   Buy now {formatMoney(buy_now_price)}
-                </button>
+                </Link>
               )}
             </div>
           )}
