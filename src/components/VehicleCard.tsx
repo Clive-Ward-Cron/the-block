@@ -2,8 +2,9 @@ import { Link } from 'react-router'
 import { canBuyNow, getReserveStatus } from '../domain/bidding'
 import { formatMoney, formatOdometer } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
-import { getBidCountText, getBuyerStanding, getPriceLabel, getTimeText, getVehicleName, reserveLabels } from './listingText'
+import { getBidCountText, getBuyerStanding, getPriceLabel, getVehicleName, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
+import { TimeText } from './TimeText'
 import { TitleBadge } from './TitleBadge'
 import { VehicleImage } from './VehicleImage'
 
@@ -52,7 +53,7 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
           )}
         </div>
 
-        <p className="text-sm font-medium tabular-nums">{getTimeText(listing, now)}</p>
+        <TimeText listing={listing} now={now} />
 
         {/* Pushed to the bottom, so details and buttons line up across a row of cards. */}
         <div className="mt-auto space-y-3">
@@ -86,7 +87,7 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
                   to={`/vehicles/${vehicle.id}`}
                   state={{ fromInventory: true, action: 'buy-now' }}
                   aria-label={`Buy now ${formatMoney(buy_now_price)}: ${name}`}
-                  className="flex h-12 flex-1 items-center justify-center rounded-md border-2 border-accent px-3 font-semibold whitespace-nowrap text-accent"
+                  className="flex h-12 flex-1 items-center justify-center rounded-md bg-buy px-3 font-semibold whitespace-nowrap text-white"
                 >
                   Buy now {formatMoney(buy_now_price)}
                 </Link>

@@ -48,6 +48,15 @@ export function getEndTime(startsAt: number): number {
   return startsAt + AUCTION_DURATION
 }
 
+export type Urgency = 'final-hour' | 'final-day' | 'none'
+
+/** How pressing a live auction is, from the time it has left. */
+export function getUrgency(timeLeft: number): Urgency {
+  if (timeLeft <= HOUR) return 'final-hour'
+  if (timeLeft < 24 * HOUR) return 'final-day'
+  return 'none'
+}
+
 /** A purchased vehicle is sold, whatever the time. */
 export function getStatus(startsAt: number, now: number, isSold = false): AuctionStatus {
   if (isSold) return 'sold'

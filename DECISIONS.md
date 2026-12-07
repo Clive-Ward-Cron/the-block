@@ -161,6 +161,13 @@ Trade-off: original order is kept within each group, not between them.
 - Known limitation, not tested: if keyboard focus is on a card's Bid or Buy now button when that auction ends, the button disappears and focus is lost.
 - Known limitation, not tested in Safari: search updates the URL on every keystroke, and Safari limits how often that can happen. A held key might hit the limit.
 
+## UI refinements
+
+- From 1024px wide, search and sort line up with the first filter box: extra space above them in place of a visible label, and the same 44px height.
+- "Live" badges have a slow pulsing ring, to draw the eye. It is off when the device asks for reduced motion. The badge stays the darker green so its white text is readable.
+- Buy now buttons, including "Confirm purchase", are solid green, replacing the outline. This adds a second colour to the single accent, used for buying only. Trade-off: on a card it competes with Bid for attention.
+- A live countdown's style follows the time left: red with an hour or less, amber under 24 hours, and the plain default from 24 hours. The urgent ones are larger, bold and on a tinted background. The words carry the time, so nothing depends on colour alone.
+
 ## Docker (optional)
 
 An extra way to run the app, so a clone behaves the same on any machine with Docker. `npm` stays the main way.

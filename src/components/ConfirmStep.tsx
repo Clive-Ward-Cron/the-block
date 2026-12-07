@@ -5,12 +5,14 @@ interface Props {
   /** What happens next. */
   children: ReactNode
   confirmLabel: string
+  /** Uses the buy-now colour. */
+  isPurchase?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
 
 /** Asks the buyer to confirm before anything is placed or bought. */
-export function ConfirmStep({ title, children, confirmLabel, onConfirm, onCancel }: Props) {
+export function ConfirmStep({ title, children, confirmLabel, isPurchase, onConfirm, onCancel }: Props) {
   const box = useRef<HTMLDivElement>(null)
 
   // Focus the box, not the confirm button, so a repeated Enter key can't confirm by accident.
@@ -27,7 +29,7 @@ export function ConfirmStep({ title, children, confirmLabel, onConfirm, onCancel
       role="group"
       aria-labelledby="confirm-title"
       aria-describedby="confirm-text"
-      className="space-y-3 rounded-md border-2 border-accent p-3"
+      className={`space-y-3 rounded-md border-2 p-3 ${isPurchase ? 'border-buy' : 'border-accent'}`}
     >
       <h2 id="confirm-title" className="text-lg font-semibold">
         {title}
@@ -35,7 +37,11 @@ export function ConfirmStep({ title, children, confirmLabel, onConfirm, onCancel
       <p id="confirm-text" className="text-sm">
         {children}
       </p>
-      <button type="button" onClick={onConfirm} className="h-12 w-full rounded-md bg-accent px-4 font-semibold text-white">
+      <button
+        type="button"
+        onClick={onConfirm}
+        className={`h-12 w-full rounded-md px-4 font-semibold text-white ${isPurchase ? 'bg-buy' : 'bg-accent'}`}
+      >
         {confirmLabel}
       </button>
       <button type="button" onClick={onCancel} className="h-12 w-full rounded-md border border-slate-300 px-4 font-medium">

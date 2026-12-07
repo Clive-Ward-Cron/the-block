@@ -3,6 +3,21 @@
 @theme {
   /* The one accent colour. */
   --color-accent: #1f4fd1;
+  /* Buy now only, so it stands apart from bidding. */
+  --color-buy: #047857;
+
+  /* The ring around a "Live" badge. */
+  --animate-live-pulse: live-pulse 2s ease-out infinite;
+
+  @keyframes live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(16 185 129 / 0.9);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.6rem rgb(16 185 129 / 0);
+    }
+  }
 }
 
 /* RangeSlider: two range inputs share one track, so only their handles take the pointer. */

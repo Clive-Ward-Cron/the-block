@@ -4,8 +4,9 @@ import { formatMoney } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
 import type { Vehicle } from '../domain/types'
 import { BidActions } from './BidActions'
-import { getBidCountText, getBuyerStanding, getPriceLabel, getTimeText, reserveLabels } from './listingText'
+import { getBidCountText, getBuyerStanding, getPriceLabel, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
+import { TimeText } from './TimeText'
 
 const reserveHelp: Record<ReserveStatus, string> = {
   none: 'The seller has not set a minimum sale price.',
@@ -49,7 +50,7 @@ export function BidPanel({ listing, now, action }: Props) {
     <section aria-label="Auction" className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between gap-3">
         <StatusBadge status={status} />
-        <p className="text-sm font-medium tabular-nums">{getTimeText(listing, now)}</p>
+        <TimeText listing={listing} now={now} />
       </div>
 
       <div>

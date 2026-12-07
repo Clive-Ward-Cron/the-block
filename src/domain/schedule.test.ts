@@ -4,6 +4,7 @@ import {
   AUCTION_DURATION,
   SCHEDULE_LIFETIME,
   getStatus,
+  getUrgency,
   isScheduleExpired,
   scheduleStartTimes,
 } from './schedule'
@@ -69,6 +70,22 @@ describe('getStatus', () => {
   it('stays sold after a purchase, even once the end time passes', () => {
     expect(getStatus(NOW, NOW, true)).toBe('sold')
     expect(getStatus(NOW, NOW + AUCTION_DURATION, true)).toBe('sold')
+  })
+})
+
+describe('getUrgency', () => {
+  it('is the final hour with an hour or less left', () => {
+    expect(getUrgency(1)).toBe('final-hour')
+    expect(getUrgency(HOUR)).toBe('final-hour')
+  })
+
+  it('is the final day from over an hour to under 24 hours', () => {
+    expect(getUrgency(HOUR + 1)).toBe('final-day')
+    expect(getUrgency(24 * HOUR - 1)).toBe('final-day')
+  })
+
+  it('is not urgent with 24 hours or more left', () => {
+    expect(getUrgency(24 * HOUR)).toBe('none')
   })
 })
 

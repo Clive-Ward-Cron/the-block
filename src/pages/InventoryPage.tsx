@@ -28,7 +28,8 @@ export function InventoryPage() {
       <h1 className="sr-only">Vehicle inventory</h1>
 
       {/* Stays at the top while scrolling: search and sort, plus the filters on any screen size. */}
-      <div className="sticky top-0 z-20 -mx-4 bg-slate-50 px-4 py-3 lg:mx-0 lg:px-0">
+      {/* lg:pt-9 matches the space the first filter's label takes, so the search lines up with its box. */}
+      <div className="sticky top-0 z-20 -mx-4 bg-slate-50 px-4 py-3 lg:mx-0 lg:px-0 lg:pt-9">
         {/* Phones: search on its own row, then the filter button and sort.
             Wider: search and sort share a row, and the filter button (until lg) goes below. */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -39,7 +40,7 @@ export function InventoryPage() {
               value={query.search}
               onChange={(event) => updateParams({ search: event.target.value })}
               placeholder="Year, make, model, trim, VIN or lot"
-              className="h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-base"
+              className="h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-base lg:h-11"
             />
           </label>
           <button

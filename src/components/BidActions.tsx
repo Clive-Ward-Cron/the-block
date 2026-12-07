@@ -136,6 +136,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
         <ConfirmStep
           title={`Buy now for ${formatMoney(pending.price)}?`}
           confirmLabel="Confirm purchase"
+          isPurchase
           onConfirm={once(confirmBuyNow)}
           // Back to wherever it was opened from.
           onCancel={once(() => closeConfirm(pending.bidAmount === undefined ? 'buy-now' : 'bid'))}
@@ -193,7 +194,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
                   setError('')
                   setPending({ type: 'buy-now', price: buyNowPrice })
                 })}
-                className="h-12 w-full rounded-md border-2 border-accent px-4 font-semibold text-accent"
+                className="h-12 w-full rounded-md bg-buy px-4 font-semibold text-white"
               >
                 Buy now {formatMoney(buyNowPrice)}
               </button>

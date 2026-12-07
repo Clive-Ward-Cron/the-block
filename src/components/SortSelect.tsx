@@ -12,7 +12,7 @@ export function SortSelect({ value, options, onChange }: Props) {
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-12 max-w-[calc(100vw-9rem)] rounded-md border border-slate-300 bg-white px-2 text-base"
+        className="h-12 max-w-[calc(100vw-9rem)] rounded-md border border-slate-300 bg-white px-2 text-base lg:h-11"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
