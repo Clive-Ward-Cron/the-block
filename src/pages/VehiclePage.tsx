@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { BidPanel } from '../components/BidPanel'
 import { getVehicleName } from '../components/listingText'
@@ -33,6 +33,7 @@ function BackToInventory() {
 export function VehiclePage() {
   const { id } = useParams()
   const location = useLocation()
+  const navigate = useNavigate()
   const activity = useActivity()
   const now = useNow()
 
@@ -42,8 +43,26 @@ export function VehiclePage() {
     window.scrollTo(0, 0)
   }, [id])
 
+  // A card button's request is for this arrival only. The auction panel has already acted on it,
+  // so forget it, or a refresh would open the confirm step again.
+  useEffect(() => {
+    if (!location.state?.action) return
+    navigate(location, { replace: true, state: { ...location.state, action: undefined } })
+  }, [location, navigate])
+
   const vehicle = vehicles.find((candidate) => candidate.id === id)
-  if (!vehicle) {
+  const name = vehicle && getVehicleName(vehicle)
+
+  // Names the browser tab and history entry after the vehicle.
+  useEffect(() => {
+    if (!name) return
+    document.title = `${name} | The Block`
+    return () => {
+      document.title = 'The Block'
+    }
+  }, [name])
+
+  if (!vehicle || !name) {
     return (
       <div className="py-12 text-center">
         <h1 className="font-semibold">Vehicle not found</h1>
@@ -51,8 +70,6 @@ export function VehiclePage() {
       </div>
     )
   }
-
-  const name = getVehicleName(vehicle)
 
   return (
     <article>

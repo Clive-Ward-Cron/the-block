@@ -132,6 +132,15 @@ Trade-off: original order is kept within each group, not between them.
 - Cut: no way to retract a bid or undo a purchase, and no list of "my bids". The status filter's "Sold" finds purchases.
 - Cut: no upper limit on a bid. The confirm step shows the amount.
 
+## Polish and mobile check
+
+- Checked in a desktop browser sized to 320px, 375px and 1280px, with no console errors or warnings. Not tried on a real phone or with a screen reader.
+- The grid keeps its measured row heights while a vehicle page is open. Without them, Back landed a few hundred pixels from where the buyer was.
+- A card button's "bid" or "buy now" request is forgotten once acted on, so a refresh doesn't reopen the confirm step.
+- Unknown addresses show "Page not found". The tab is named after the vehicle being viewed.
+- Long filter names wrap, mid-word if need be, in the narrowest columns.
+- Cut: on a phone held sideways, the search and sort bar that stays at the top takes much of the screen.
+
 ## Revisit if time allows
 
 - Tiered bid increments.

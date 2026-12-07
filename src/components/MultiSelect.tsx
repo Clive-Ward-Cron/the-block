@@ -58,7 +58,11 @@ export function MultiSelect({ label, options, selected, onChange }: Props) {
           className="mt-1 max-h-60 overflow-y-auto rounded-md border border-slate-300 bg-white py-1"
         >
           {options.map((option) => (
-            <label key={option.value} className="flex min-h-11 items-center gap-2 px-3 text-base hover:bg-slate-100">
+            <label
+              key={option.value}
+              // wrap-anywhere: a long name breaks rather than being cut off in a narrow column.
+              className="flex min-h-11 items-center gap-2 px-2 text-base wrap-anywhere hover:bg-slate-100"
+            >
               <input
                 type="checkbox"
                 checked={selected.includes(option.value)}

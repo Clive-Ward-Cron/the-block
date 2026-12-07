@@ -1,8 +1,12 @@
-import { useWindowVirtualizer } from '@tanstack/react-virtual'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useWindowVirtualizer, type VirtualItem } from '@tanstack/react-virtual'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Listing } from '../domain/inventory'
 import { useColumnCount } from './useColumnCount'
 import { VehicleCard } from './VehicleCard'
+
+// Row heights measured so far, kept while the buyer is on a vehicle page. Without them the list is
+// laid out from the estimate on the way back, and the buyer lands somewhere else in it.
+let measuredRows: VirtualItem[] = []
 
 /** The card grid. Only the rows on or near the screen are rendered, however many results there are. */
 export function VehicleGrid({ listings, now }: { listings: Listing[]; now: number }) {
@@ -29,7 +33,16 @@ export function VehicleGrid({ listings, now }: { listings: Listing[]; now: numbe
     overscan: 2,
     scrollMargin: top,
     useFlushSync: false,
+    initialMeasurementsCache: measuredRows,
   })
+
+  // Runs when the grid leaves the screen.
+  useEffect(
+    () => () => {
+      measuredRows = virtualizer.takeSnapshot()
+    },
+    [virtualizer],
+  )
 
   return (
     <div ref={container} role="list" className="relative" style={{ height: virtualizer.getTotalSize() }}>
