@@ -123,10 +123,10 @@ Trade-off: original order is kept within each group, not between them.
 - The bid or purchase is checked again on confirm, against the current time and bids.
 - The source data is never changed: saved bids and purchases are applied on top of it (`src/domain/activity.ts`).
 - Saved activity records which schedule it belongs to, so a schedule reset discards it.
-- Other open tabs pick up changes through the browser's `storage` event.
+- Other open tabs pick up changes through the browser's `storage` event. If another tab starts a new schedule, older tabs reload, so they can't save over its bids.
 - A sold vehicle shows and sorts by its purchase price, and drops the reserve status.
 - If an auction ends while the confirm step is open, the panel switches to the ended state and nothing is placed.
-- The auction panel's buttons share one 500ms debounce (`src/domain/debounce.ts`). Found in testing: double-clicking "Place bid" could place the bid, because the second click landed on "Confirm bid". Debouncing each button separately would not stop that.
+- The auction panel's buttons share one 500ms debounce (`src/components/clickDebounce.ts`; it keeps state, so it is not in `src/domain/`). Found in testing: double-clicking "Place bid" could place the bid, because the second click landed on "Confirm bid". Debouncing each button separately would not stop that.
 - Saved data is checked when read. Unreadable or wrongly shaped activity is ignored, and a bad saved time (not a number, or in the future) starts a new schedule. Hand-written checks, not Zod: one small shape did not justify a dependency.
 - Cut: a browser that blocks storage altogether, or has none left, is not handled.
 - Cut: no way to retract a bid or undo a purchase, and no list of "my bids". The status filter's "Sold" finds purchases.
@@ -140,6 +140,14 @@ Trade-off: original order is kept within each group, not between them.
 - Unknown addresses show "Page not found". The tab is named after the vehicle being viewed.
 - Long filter names wrap, mid-word if need be, in the narrowest columns.
 - Cut: on a phone held sideways, the search and sort bar that stays at the top takes much of the screen.
+
+## Code review follow-up
+
+- Status and error messages stay rendered when empty, so screen readers can announce them. Not checked with a real screen reader.
+- After Cancel or Confirm, keyboard focus returns to the form, or moves to "Sold to you".
+- Within $500 of the buy-now price, the form says that only an amount reaching that price is accepted.
+- Left: if an auction ends in the same moment the buyer confirms, there may be no message that nothing was placed. The panel shows the ended state and the amount that counted.
+- Left: after a bid or purchase above the dataset's highest price, the price slider's top label understates what is listed. A handle at the end still means no limit.
 
 ## Revisit if time allows
 

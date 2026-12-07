@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createClickDebounce } from './debounce'
+import { createClickDebounce } from './clickDebounce'
 
 describe('createClickDebounce', () => {
   it('accepts the first click and ignores one that follows quickly', () => {

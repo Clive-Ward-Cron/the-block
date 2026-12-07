@@ -13,6 +13,12 @@ function loadAnchor(now: number): number {
   return now
 }
 
+// Another tab started a new schedule, so this one is out of date. Reload before it can save over
+// the newer bids and purchases.
+window.addEventListener('storage', (event) => {
+  if (event.key === ANCHOR_KEY) window.location.reload()
+})
+
 /** Worked out once per page load. */
 export const anchor = loadAnchor(Date.now())
 const startTimes = scheduleStartTimes(vehicles, anchor)

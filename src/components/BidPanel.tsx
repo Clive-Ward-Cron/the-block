@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { canBuyNow, evaluateBid, getMinimumBid, getReserveStatus, type ReserveStatus } from '../domain/bidding'
 import { formatMoney } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
@@ -36,6 +37,13 @@ export function BidPanel({ listing, now, action }: Props) {
   // The reserve no longer matters on a sold vehicle, and an unmet one may already be the buyer's standing.
   const showReserve = status !== 'sold' && standing !== reserveLabels[reserve]
   const buyNowPrice = canBuyNow(vehicle, status) ? vehicle.buy_now_price : null
+  const standingText = useRef<HTMLParagraphElement>(null)
+  const justBought = useRef(false)
+
+  // A purchase removes the button that had focus, so move it to "Sold to you".
+  useEffect(() => {
+    if (status === 'sold' && justBought.current) standingText.current!.focus()
+  }, [status])
 
   return (
     <section aria-label="Auction" className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
@@ -53,8 +61,8 @@ export function BidPanel({ listing, now, action }: Props) {
         </p>
       </div>
 
-      {/* Always present, so screen readers announce it when the text appears. */}
-      <p role="status" className="font-semibold text-accent empty:hidden">
+      {/* Rendered even when empty, so screen readers announce the text when it appears. */}
+      <p ref={standingText} tabIndex={-1} role="status" className="font-semibold text-accent empty:m-0">
         {standing}
       </p>
 
@@ -83,6 +91,7 @@ export function BidPanel({ listing, now, action }: Props) {
           buyNowPrice={buyNowPrice}
           evaluate={(amount) => evaluateBid(vehicle, amount, status)}
           action={action}
+          onBought={() => (justBought.current = true)}
         />
       )}
     </section>
