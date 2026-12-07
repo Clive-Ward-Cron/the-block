@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { canBuyNow, getReserveStatus } from '../domain/bidding'
 import { formatMoney, formatOdometer } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
-import { getBidCountText, getBuyerStanding, getPriceLabel, getVehicleName, reserveLabels } from './listingText'
+import { getBidCountText, getBuyerStanding, getPriceLabel, getStandingStyle, getVehicleName, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
 import { TimeText } from './TimeText'
 import { TitleBadge } from './TitleBadge'
@@ -47,7 +47,11 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
             {getBidCountText(bid_count)}
             {showReserve && `, ${reserveLabel.toLowerCase()}`}
           </p>
-          {standing && <p className="text-sm font-semibold text-accent">{standing}</p>}
+          {standing && (
+            <p className={`mt-2 inline-block rounded-md border px-2 py-1 text-sm font-semibold ${getStandingStyle(standing)}`}>
+              {standing}
+            </p>
+          )}
           {status === 'upcoming' && buy_now_price !== null && (
             <p className="text-sm font-medium">Buy now price {formatMoney(buy_now_price)} once live</p>
           )}

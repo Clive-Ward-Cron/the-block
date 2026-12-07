@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { canBuyNow, evaluateBid, getMinimumBid, getReserveStatus, type ReserveStatus } from '../domain/bidding'
 import { formatMoney } from '../domain/format'
 import { getListingPrice, type Listing } from '../domain/inventory'
 import type { Vehicle } from '../domain/types'
 import { BidActions } from './BidActions'
-import { getBidCountText, getBuyerStanding, getPriceLabel, reserveLabels } from './listingText'
+import { getBidCountText, getBuyerStanding, getPriceLabel, getStandingStyle, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
 import { TimeText } from './TimeText'
 
@@ -38,12 +38,14 @@ export function BidPanel({ listing, now, action }: Props) {
   // The reserve no longer matters on a sold vehicle, and an unmet one may already be the buyer's standing.
   const showReserve = status !== 'sold' && standing !== reserveLabels[reserve]
   const buyNowPrice = canBuyNow(vehicle, status) ? vehicle.buy_now_price : null
-  const standingText = useRef<HTMLParagraphElement>(null)
+  const standingBox = useRef<HTMLDivElement>(null)
+  /** Says that a bid has just been placed. */
+  const [notice, setNotice] = useState('')
   const justBought = useRef(false)
 
   // A purchase removes the button that had focus, so move it to "Sold to you".
   useEffect(() => {
-    if (status === 'sold' && justBought.current) standingText.current!.focus()
+    if (status === 'sold' && justBought.current) standingBox.current!.focus()
   }, [status])
 
   return (
@@ -63,9 +65,15 @@ export function BidPanel({ listing, now, action }: Props) {
       </div>
 
       {/* Rendered even when empty, so screen readers announce the text when it appears. */}
-      <p ref={standingText} tabIndex={-1} role="status" className="font-semibold text-accent empty:m-0">
-        {standing}
-      </p>
+      <div
+        ref={standingBox}
+        tabIndex={-1}
+        role="status"
+        className={standing ? `rounded-md border-2 p-3 ${getStandingStyle(standing)}` : 'empty:m-0'}
+      >
+        {standing ? <p className="text-lg font-bold">{standing}</p> : null}
+        {status === 'live' && notice ? <p className="text-sm">{notice}</p> : null}
+      </div>
 
       {status === 'sold' && <p className="text-sm">Bidding is closed on this vehicle. No payment was taken.</p>}
 
@@ -93,6 +101,7 @@ export function BidPanel({ listing, now, action }: Props) {
           evaluate={(amount) => evaluateBid(vehicle, amount, status)}
           action={action}
           onBought={() => (justBought.current = true)}
+          onNotice={setNotice}
         />
       )}
     </section>

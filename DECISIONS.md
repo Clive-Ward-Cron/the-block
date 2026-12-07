@@ -167,6 +167,8 @@ Trade-off: original order is kept within each group, not between them.
 - "Live" badges have a slow pulsing ring, to draw the eye. It is off when the device asks for reduced motion. The badge stays the darker green so its white text is readable.
 - Buy now buttons, including "Confirm purchase", are solid green, replacing the outline. This adds a second colour to the single accent, used for buying only. Trade-off: on a card it competes with Bid for attention.
 - A live countdown's style follows the time left: red with an hour or less, amber under 24 hours, and the plain default from 24 hours. The urgent ones are larger, bold and on a tinted background. The words carry the time, so nothing depends on colour alone.
+- The buyer's standing is a tinted box on the vehicle page and a label on cards: green, or amber if they led and the reserve was not met. "Your bid was placed" now shows in that box, near the price, instead of below Buy now.
+- The bid field has no up and down arrows: they stepped by $1, which is no use with a $500 increment.
 
 ## Docker (optional)
 

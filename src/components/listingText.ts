@@ -31,6 +31,13 @@ export function getBuyerStanding({ vehicle, status, isHighBidder = false }: List
   return outcome === 'won' ? 'You won' : 'Reserve not met'
 }
 
+/** Green when it is good news for the buyer, amber when they led but the reserve was not met. */
+export function getStandingStyle(standing: string): string {
+  return standing === reserveLabels['not-met']
+    ? 'border-amber-600 bg-amber-50 text-amber-900'
+    : 'border-emerald-700 bg-emerald-50 text-emerald-900'
+}
+
 export function getBidCountText(count: number): string {
   if (count === 0) return 'No bids'
   return `${count} ${count === 1 ? 'bid' : 'bids'}`

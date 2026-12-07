@@ -16,6 +16,8 @@ interface Props {
   action?: 'bid' | 'buy-now'
   /** Called when the buyer completes a purchase. */
   onBought: () => void
+  /** Reports a placed bid, or '' to clear it. The panel shows it near the price. */
+  onNotice: (notice: string) => void
 }
 
 /** What is waiting to be confirmed. */
@@ -25,12 +27,11 @@ type Pending =
   | { type: 'buy-now'; price: number; bidAmount?: number }
 
 /** The bid form and buy-now button for a live auction, each with a confirm step. */
-export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, action, onBought }: Props) {
+export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, action, onBought, onNotice }: Props) {
   const [amount, setAmount] = useState('')
   const [pending, setPending] = useState<Pending | null>(() =>
     action === 'buy-now' && buyNowPrice !== null ? { type: 'buy-now', price: buyNowPrice } : null,
   )
-  const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const buyButton = useRef<HTMLButtonElement>(null)
@@ -79,7 +80,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
   }
 
   function reviewBid() {
-    setNotice('')
+    onNotice('')
     if (amount === '') {
       // A number field also reports '' for text it can't read, such as "25,000".
       const unreadable = input.current!.validity.badInput
@@ -104,7 +105,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
     setError(explain(result))
     if (result.type === 'bid') {
       setAmount('')
-      setNotice(`Your bid of ${formatMoney(result.amount)} was placed.`)
+      onNotice(`Your bid of ${formatMoney(result.amount)} was placed.`)
     }
   }
 
@@ -169,7 +170,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
               }}
               aria-invalid={error !== ''}
               aria-describedby="bid-help bid-error"
-              className="h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-base tabular-nums"
+              className="h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-base tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
             />
             <p id="bid-help" className="text-sm text-slate-600">
               {onlyBuyNow
@@ -190,7 +191,7 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
                 ref={buyButton}
                 type="button"
                 onClick={once(() => {
-                  setNotice('')
+                  onNotice('')
                   setError('')
                   setPending({ type: 'buy-now', price: buyNowPrice })
                 })}
@@ -206,10 +207,6 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
           )}
         </>
       )}
-
-      <p role="status" className="text-sm font-medium empty:m-0">
-        {notice}
-      </p>
     </div>
   )
 }
