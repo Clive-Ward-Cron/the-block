@@ -1,0 +1,63 @@
+import { canBuyNow, getMinimumBid, getReserveStatus, type ReserveStatus } from '../domain/bidding'
+import { formatMoney } from '../domain/format'
+import { getPrice, type Listing } from '../domain/inventory'
+import type { Vehicle } from '../domain/types'
+import { BidActions } from './BidActions'
+import { getBidCountText, getPriceLabel, getTimeText, reserveLabels } from './listingText'
+import { StatusBadge } from './StatusBadge'
+
+const reserveHelp: Record<ReserveStatus, string> = {
+  none: 'The seller has not set a minimum sale price.',
+  met: 'Bidding has reached the seller’s minimum sale price.',
+  'not-met': 'The seller has a minimum sale price that bidding has not reached.',
+}
+
+/** What happened on an auction that has ended. */
+function getOutcomeText(vehicle: Vehicle): string {
+  if (vehicle.bid_count === 0) return 'This auction ended with no bids.'
+  if (getReserveStatus(vehicle) === 'not-met') {
+    return 'Bidding ended below the seller’s minimum sale price, so the vehicle did not sell.'
+  }
+  return 'Bidding has closed on this vehicle.'
+}
+
+/** Price, auction state and the ways to bid or buy. */
+export function BidPanel({ listing, now }: { listing: Listing; now: number }) {
+  const { vehicle, status } = listing
+  const reserve = getReserveStatus(vehicle)
+  const buyNowPrice = canBuyNow(vehicle, status) ? vehicle.buy_now_price : null
+
+  return (
+    <section aria-label="Auction" className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
+      <div className="flex items-center justify-between gap-3">
+        <StatusBadge status={status} />
+        <p className="text-sm font-medium tabular-nums">{getTimeText(listing, now)}</p>
+      </div>
+
+      <div>
+        <p className="text-sm text-slate-600">{getPriceLabel(listing)}</p>
+        <p className="text-3xl font-bold tabular-nums">{formatMoney(getPrice(vehicle))}</p>
+        <p className="text-sm text-slate-600">
+          {getBidCountText(vehicle.bid_count)}
+          {vehicle.current_bid !== null && `, starting bid was ${formatMoney(vehicle.starting_bid)}`}
+        </p>
+      </div>
+
+      <div className="border-t border-slate-200 pt-3 text-sm">
+        <p className="font-semibold">{reserveLabels[reserve]}</p>
+        {status !== 'ended' && <p className="text-slate-600">{reserveHelp[reserve]}</p>}
+      </div>
+
+      {status === 'upcoming' && vehicle.buy_now_price !== null && (
+        <div className="border-t border-slate-200 pt-3 text-sm">
+          <p className="font-semibold">Buy now price {formatMoney(vehicle.buy_now_price)}</p>
+          <p className="text-slate-600">You can buy at this price once the auction is live.</p>
+        </div>
+      )}
+
+      {status === 'upcoming' && <p className="text-sm">Bidding opens when the auction starts.</p>}
+      {status === 'ended' && <p className="text-sm">{getOutcomeText(vehicle)}</p>}
+      {status === 'live' && <BidActions minimumBid={getMinimumBid(vehicle)} buyNowPrice={buyNowPrice} />}
+    </section>
+  )
+}

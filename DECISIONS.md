@@ -107,6 +107,16 @@ Trade-off: original order is kept within each group, not between them.
 - Cut: code splitting. The bundled vehicle data puts the build just over Vite’s 500 kB warning.
 - The 24-hour schedule reset is checked on page load, not while a tab stays open.
 
+## Detail page
+
+- Small screens stack photos, auction panel, then details. From 1024px the auction panel is a sticky column on the right.
+- The whole card opens the vehicle. The link is on the name and stretched over the card, so the Bid and Buy now buttons stay separate.
+- "Back to inventory" goes back in history when the buyer came from the list, keeping filters and scroll position. On a direct visit it links to the list.
+- The bid form and buy-now button are placeholders until step 5. Pressing them says nothing was placed or bought, so they never look like they worked.
+- Upcoming auctions show the buy-now price on cards and detail, so buyers can plan, but no button until the auction is live. Ended auctions, and live ones where bidding has reached the price, don't show it.
+- "You won" is not shown yet: it needs the buyer's bids, which arrive in step 5.
+- The grade help only says the scale is out of 5 and higher is better. The data doesn't say how it is graded.
+
 ## Revisit if time allows
 
 - Tiered bid increments.

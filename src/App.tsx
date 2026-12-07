@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from 'react-router'
 import { InventoryPage } from './pages/InventoryPage'
+import { VehiclePage } from './pages/VehiclePage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-4 py-3">
         <Routes>
           <Route path="/" element={<InventoryPage />} />
+          <Route path="/vehicles/:id" element={<VehiclePage />} />
         </Routes>
       </main>
     </>

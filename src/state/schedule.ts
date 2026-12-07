@@ -1,5 +1,7 @@
 import { vehicles } from '../data/vehicles'
-import { isScheduleExpired, scheduleStartTimes } from '../domain/schedule'
+import type { Listing } from '../domain/inventory'
+import { getStatus, isScheduleExpired, scheduleStartTimes } from '../domain/schedule'
+import type { Vehicle } from '../domain/types'
 
 const ANCHOR_KEY = 'the-block:anchor'
 
@@ -13,4 +15,9 @@ function loadAnchor(now: number): number {
 }
 
 /** Each vehicle's start time, keyed by vehicle id. Worked out once per page load. */
-export const startTimes = scheduleStartTimes(vehicles, loadAnchor(Date.now()))
+const startTimes = scheduleStartTimes(vehicles, loadAnchor(Date.now()))
+
+export function getListing(vehicle: Vehicle, now: number): Listing {
+  const startsAt = startTimes.get(vehicle.id)!
+  return { vehicle, startsAt, status: getStatus(startsAt, now) }
+}

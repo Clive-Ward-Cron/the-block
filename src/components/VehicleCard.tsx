@@ -1,35 +1,19 @@
-import { canBuyNow, getReserveStatus, type ReserveStatus } from '../domain/bidding'
-import { formatDuration, formatMoney, formatOdometer } from '../domain/format'
+import { Link } from 'react-router'
+import { canBuyNow, getReserveStatus } from '../domain/bidding'
+import { formatMoney, formatOdometer } from '../domain/format'
 import { getPrice, type Listing } from '../domain/inventory'
-import { getEndTime } from '../domain/schedule'
+import { getBidCountText, getPriceLabel, getTimeText, getVehicleName, reserveLabels } from './listingText'
 import { StatusBadge } from './StatusBadge'
 import { TitleBadge } from './TitleBadge'
 import { VehicleImage } from './VehicleImage'
 
-const reserveLabels: Record<ReserveStatus, string> = {
-  none: 'No reserve',
-  met: 'Reserve met',
-  'not-met': 'Reserve not met',
-}
-
-function getPriceLabel({ vehicle, status }: Listing): string {
-  if (vehicle.current_bid === null) return 'Starting bid'
-  return status === 'ended' ? 'Final bid' : 'Current bid'
-}
-
-function getTimeText({ startsAt, status }: Listing, now: number): string {
-  if (status === 'upcoming') return `Starts in ${formatDuration(startsAt - now)}`
-  if (status === 'live') return `Ends in ${formatDuration(getEndTime(startsAt) - now)}`
-  return status === 'sold' ? 'Bidding closed' : 'Auction ended'
-}
-
 export function VehicleCard({ listing, now }: { listing: Listing; now: number }) {
   const { vehicle, status } = listing
-  const name = `${vehicle.year} ${vehicle.make} ${vehicle.model}`
+  const name = getVehicleName(vehicle)
   const { bid_count, buy_now_price } = vehicle
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
       <div className="relative">
         <VehicleImage src={vehicle.images[0]} alt={`Photo of ${name}`} />
         <div className="absolute top-2 left-2">
@@ -42,7 +26,12 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div>
-          <h2 className="font-semibold">{name}</h2>
+          <h2 className="font-semibold">
+            {/* The ::after covers the whole card, so clicking anywhere on it opens the vehicle. */}
+            <Link to={`/vehicles/${vehicle.id}`} state={{ fromInventory: true }} className="after:absolute after:inset-0">
+              {name}
+            </Link>
+          </h2>
           <p className="text-sm text-slate-600">{vehicle.trim}</p>
         </div>
 
@@ -50,10 +39,13 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
           <p className="text-sm text-slate-600">{getPriceLabel(listing)}</p>
           <p className="text-2xl font-bold tabular-nums">{formatMoney(getPrice(vehicle))}</p>
           <p className="text-sm text-slate-600">
-            {bid_count === 0 ? 'No bids' : `${bid_count} ${bid_count === 1 ? 'bid' : 'bids'}`}
+            {getBidCountText(bid_count)}
             {', '}
             {reserveLabels[getReserveStatus(vehicle)].toLowerCase()}
           </p>
+          {status === 'upcoming' && buy_now_price !== null && (
+            <p className="text-sm font-medium">Buy now price {formatMoney(buy_now_price)} once live</p>
+          )}
         </div>
 
         <p className="text-sm font-medium tabular-nums">{getTimeText(listing, now)}</p>
@@ -75,7 +67,8 @@ export function VehicleCard({ listing, now }: { listing: Listing; now: number })
 
           {/* Bidding and buying are not wired up yet: that is plan step 5. */}
           {status === 'live' && (
-            <div className="flex flex-wrap gap-2">
+            <div className="relative z-10 flex flex-wrap gap-2">
+              {/* z-10 keeps these above the card-wide link. */}
               <button
                 type="button"
                 aria-label={`Bid on ${name}`}
