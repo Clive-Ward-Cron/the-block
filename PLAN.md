@@ -43,7 +43,8 @@ Confirmed
 
 ### Inventory
 - Search: year, make, model, trim, VIN, lot.
-- Filters: status, make, body style, province, title status. Sort: ending soonest, price, year, odometer.
+- Filters: status, make, trim, body style, province, title status (all multi-select); price, year, odometer and condition sliders; buy now available. Sort: ending soonest, price, year, odometer, condition.
+- Filters are a left sidebar on large screens and a show/hide panel on small ones. Search, sort and filters stay at the top while scrolling.
 - Search and filters live in the URL, so Back keeps them. Empty state with "clear filters".
 
 ### Detail

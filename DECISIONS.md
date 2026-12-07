@@ -72,6 +72,37 @@ Trade-off: original order is kept within each group, not between them.
 - 4 condition reports say "Salvage title" while `title_status` differs: show a "verify before bidding" notice.
 - Photos are external placeholders: show a fallback image if one fails.
 
+## Inventory
+
+- Search matches every word against year, make, model, trim, VIN and lot.
+- Search, filters and sort live in the URL. Changes replace the history entry, so typing doesn’t fill up Back.
+- Default sort is ending soonest: open auctions by end time, then ended ones, most recent first.
+- Status, make, trim, body style, province and title are multi-select: any selected value matches, and different filters combine.
+- Multi-select is a list of checkboxes that opens in place, so a scrolling filter panel can't clip it. The native `<select multiple>` needs Ctrl-click on desktop, and a UI library was not worth a dependency.
+- Trim options narrow to the selected makes, because there are 79 trims.
+- Filter choices and slider ranges are built once at app start (`src/data/catalog.ts`), since the dataset never changes. In production a backend and vehicle catalog database would supply them.
+- Price, year, odometer and condition grade are two-handle sliders. Ends are included. Search still matches the year too.
+- The price slider moves in $500 steps. Its range comes from the starting data; a handle left at the end means no limit, so later higher bids still show.
+- The slider is two native range inputs stacked, so keyboard and touch work without a library. Only the handles respond, not a click on the track.
+- A slider saves to the URL 200ms after the handle stops, because browsers limit how often the URL can change.
+- Odometer moves in 5,000 km steps.
+- Price filters on what the card shows: the current bid, or the starting bid. Not the buy-now price.
+- "Buy now available" means it can be bought right now: live, with the bid below the buy-now price. Upcoming vehicles with a buy-now price are not included.
+- Price sorts both ways, on the current bid or the starting bid. Year is newest first, odometer lowest first, condition best first.
+- Cards also show the reserve status, and the title-conflict notice so those 4 vehicles don’t look clean in the list.
+- From 640px wide, sort sits to the right of the search box. On phones it sits beside the filter button with its label hidden, so search gets the full width.
+- From 1024px wide, filters are a sidebar on the left. Below that, they are behind a Show/Hide button.
+- Search and sort stay at the top while scrolling, with the sidebar or the filter button.
+- Router transitions are off (`useTransitions={false}`): with them on, the search box cursor jumped to the end.
+- Results are virtualized with `@tanstack/react-virtual`: only rows near the screen are rendered. A library, because variable card heights and a responsive grid are fiddly to do by hand.
+- **Scope:** virtualization here is a client-side rendering optimization only. It keeps the page light by limiting what is drawn, in both scroll directions. All data is still loaded, filtered and sorted in the browser.
+- With a real dataset the strategy would change to fit the data: likely windowing the data itself in both directions (fetching ahead and dropping what is far behind), not just the rendered rows.
+- Real pagination from a backend, with server-side search, filtering and sorting, is an option if it makes sense for the product.
+- Trade-off: the browser's find-in-page only sees rendered cards. Search covers it.
+- Live cards have Bid and, where allowed, Buy now buttons. They do nothing until step 5.
+- Cut: code splitting. The bundled vehicle data puts the build just over Vite’s 500 kB warning.
+- The 24-hour schedule reset is checked on page load, not while a tab stays open.
+
 ## Revisit if time allows
 
 - Tiered bid increments.

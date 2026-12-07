@@ -1,1 +1,52 @@
 @import 'tailwindcss';
+
+@theme {
+  /* The one accent colour. */
+  --color-accent: #1f4fd1;
+}
+
+/* RangeSlider: two range inputs share one track, so only their handles take the pointer. */
+.range-handle {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Browsers need their own selectors for the handle, and they can't be combined. */
+.range-handle::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--color-accent);
+  border-radius: 9999px;
+  background: white;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range-handle::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--color-accent);
+  border-radius: 9999px;
+  background: white;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range-handle:focus-visible {
+  outline: none;
+}
+
+.range-handle:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid black;
+}
+
+.range-handle:focus-visible::-moz-range-thumb {
+  outline: 3px solid black;
+}
