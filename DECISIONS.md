@@ -17,6 +17,13 @@ Accepted 2026-12-07.
 - Reason: a consistent, machine-readable history lets future development generate changelogs, release notes and the like automatically.
 - No changelog tooling or commit linting is set up in this prototype.
 
+## Claude Code tooling
+
+Configured in `.claude/settings.json`.
+
+- **Playwright plugin:** browser checks at 375px and desktop, including console errors. Not an end-to-end test suite, which stays a non-goal.
+- **Deny rule** on edits to `data/vehicles.json`. It doesn't cover every shell write, so check `git status` before committing.
+
 ## Auction schedule
 
 The dataset's `auction_start` values run from 2026-03-31 to 2026-04-06, so they are all in the past. It also has no end time. We schedule in the app and leave `data/vehicles.json` untouched.
