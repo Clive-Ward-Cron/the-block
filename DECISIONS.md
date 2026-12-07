@@ -34,6 +34,8 @@ The dataset's `auction_start` values run from 2026-03-31 to 2026-04-06, so they 
 - Result: 75 live, 25 ended, 100 upcoming, and no upcoming auction has bids.
 - "Now" is saved in `localStorage` so countdowns survive refresh. After 24 hours it resets, clearing bids and purchases.
 - Status is derived from the current time and checked again on submit.
+- `auction_start` has no time zone, so it is read as UTC to give every browser the same schedule.
+- A purchased vehicle has its own "sold" status, which overrides the time-based one.
 
 Rejected:
 - **One offset for all vehicles:** left 59 upcoming auctions with existing bids.
@@ -61,7 +63,7 @@ Trade-off: original order is kept within each group, not between them.
 
 - Included in full, with a confirm step and a "Sold to you" state. No checkout.
 - Offered on live auctions while the current bid is below the buy-now price.
-- A bid at or above that price becomes a purchase at the buy-now price.
+- A bid at or above that price becomes a purchase at the buy-now price, even if the minimum bid (current bid + $500) is higher than that price.
 - Completes the sale even if the reserve is higher.
 
 ## Trust and data quality
