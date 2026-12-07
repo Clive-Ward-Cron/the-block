@@ -39,6 +39,7 @@ export function useInventoryQuery() {
     price: readRange('price'),
     condition: readRange('condition'),
     buyNow: params.get('buyNow') === 'true',
+    yourBids: params.get('yourBids') === 'true',
     sort: sortOptions.find((option) => option.value === params.get('sort'))?.value ?? 'ending',
   }
 

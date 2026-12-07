@@ -35,6 +35,8 @@ export interface InventoryQuery {
   price: Range
   condition: Range
   buyNow: boolean
+  /** Only vehicles the buyer has bid on or bought. */
+  yourBids: boolean
   sort: Sort
 }
 
@@ -93,6 +95,7 @@ export function countActiveFilters(query: InventoryQuery): number {
     ...lists.map((list) => list.length > 0),
     ...ranges.map(({ min, max }) => min !== null || max !== null),
     query.buyNow,
+    query.yourBids,
   ].filter(Boolean).length
 }
 
@@ -111,7 +114,9 @@ export function queryListings(listings: Listing[], query: InventoryQuery): Listi
       isInRange(vehicle.odometer_km, query.odometer) &&
       isInRange(getListingPrice(listing), query.price) &&
       isInRange(vehicle.condition_grade, query.condition) &&
-      (!query.buyNow || canBuyNow(vehicle, status))
+      (!query.buyNow || canBuyNow(vehicle, status)) &&
+      // No rivals are simulated, so a vehicle the buyer bid on always has them as high bidder.
+      (!query.yourBids || listing.isHighBidder === true || listing.purchasePrice !== undefined)
     )
   })
   return matches.sort(comparators[query.sort])

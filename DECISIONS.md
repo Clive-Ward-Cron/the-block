@@ -141,7 +141,8 @@ This is likely a configuration decision on the auctioneer's side, set per market
 - Bid amounts are checked by `evaluateBid`, not Zod or a form library: it is one number field, and the rules stay in one tested place.
 - The debounce stops accidental repeats only. A second click after 500ms counts; the recheck on confirm still refuses the same bid or purchase twice.
 - Cut: a browser that blocks storage altogether, or has none left, is not handled.
-- Cut: no way to retract a bid or undo a purchase, and no list of "my bids". The status filter's "Sold" finds purchases.
+- Cut: no way to retract a bid or undo a purchase.
+- A "Your bids" checkbox in the filters shows every vehicle the buyer has bid on or bought, whatever its status, and combines with the other filters. A filter, not a separate page. It empties when the demo schedule resets.
 - Cut: no upper limit on a bid. The confirm step shows the amount.
 
 ## Polish and mobile check
@@ -209,7 +210,7 @@ For the walkthrough.
 
 ## Time spent
 
-About 3h 34m from the first commit (11:23) to 15:27 on 2026-12-07, less a 30-minute lunch. The core app was done at 14:34, after about 2h 41m; Docker, the README, visual refinements and configuration notes came after. This excludes any planning before the first commit.
+About 3h 37m from the first commit (11:23) to 15:30 on 2026-12-07, less a 30-minute lunch. The core app was done at 14:34, after about 2h 41m; Docker, the README, visual refinements and configuration notes came after. This excludes any planning before the first commit.
 
 ## Not yet verified
 

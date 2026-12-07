@@ -18,6 +18,7 @@ const everything: InventoryQuery = {
   price: open,
   condition: open,
   buyNow: false,
+  yourBids: false,
   sort: 'ending',
 }
 
@@ -53,6 +54,27 @@ describe('countActiveFilters', () => {
     expect(countActiveFilters({ ...everything, search: 'ford', sort: 'year' })).toBe(0)
     const query = { ...everything, make: ['Ford', 'Kia'], year: { min: 2020, max: 2022 }, buyNow: true }
     expect(countActiveFilters(query)).toBe(3)
+  })
+})
+
+describe('the "your bids" filter', () => {
+  const listings: Listing[] = [
+    listing('untouched', 1, 'live'),
+    { ...listing('bid-on', 2, 'live'), isHighBidder: true },
+    { ...listing('ended-bid', 3, 'ended'), isHighBidder: true },
+    { ...listing('bought', 4, 'sold'), purchasePrice: 25000 },
+  ]
+
+  it('keeps vehicles the buyer has bid on or bought, whatever their status', () => {
+    expect(ids(listings, { yourBids: true })).toEqual(['bid-on', 'bought', 'ended-bid'])
+  })
+
+  it('combines with the status filter', () => {
+    expect(ids(listings, { yourBids: true, status: ['live'] })).toEqual(['bid-on'])
+  })
+
+  it('counts as an active filter', () => {
+    expect(countActiveFilters({ ...everything, yourBids: true })).toBe(1)
   })
 })
 

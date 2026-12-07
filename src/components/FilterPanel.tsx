@@ -20,6 +20,11 @@ const sliders = [
   { key: 'condition', label: 'Condition grade (out of 5)', step: 0.1, format: (grade: number) => grade.toFixed(1) },
 ] as const
 
+const checkboxes = [
+  { key: 'buyNow', label: 'Buy now available' },
+  { key: 'yourBids', label: 'Your bids' },
+] as const
+
 interface Props {
   query: InventoryQuery
   onChange: (changes: Record<string, string | string[]>) => void
@@ -54,15 +59,17 @@ export function FilterPanel({ query, onChange }: Props) {
         </div>
       ))}
 
-      <label className="col-span-2 flex min-h-11 items-center gap-2 md:col-span-1">
-        <input
-          type="checkbox"
-          checked={query.buyNow}
-          onChange={(event) => onChange({ buyNow: event.target.checked ? 'true' : '' })}
-          className="size-4 accent-accent"
-        />
-        Buy now available
-      </label>
+      {checkboxes.map(({ key, label }) => (
+        <label key={key} className="col-span-2 flex min-h-11 items-center gap-2 md:col-span-1">
+          <input
+            type="checkbox"
+            checked={query[key]}
+            onChange={(event) => onChange({ [key]: event.target.checked ? 'true' : '' })}
+            className="size-4 accent-accent"
+          />
+          {label}
+        </label>
+      ))}
     </div>
   )
 }
