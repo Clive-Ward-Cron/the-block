@@ -4,9 +4,10 @@ import { SortSelect } from '../components/SortSelect'
 import { useNow } from '../components/useNow'
 import { VehicleGrid } from '../components/VehicleGrid'
 import { vehicles } from '../data/vehicles'
-import { countActiveFilters, queryListings } from '../domain/inventory'
+import { countActiveFilters } from '../domain/inventory'
 import { getListing, useActivity } from '../state/store'
 import { sortOptions, useInventoryQuery } from './useInventoryQuery'
+import { useStableResults } from './useStableResults'
 
 export function InventoryPage() {
   const now = useNow()
@@ -16,7 +17,7 @@ export function InventoryPage() {
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   const listings = vehicles.map((vehicle) => getListing(vehicle, now, activity))
-  const results = queryListings(listings, query)
+  const results = useStableResults(listings, query, activity)
 
   const activeFilterCount = countActiveFilters(query)
   const canClear = activeFilterCount > 0 || query.search !== ''

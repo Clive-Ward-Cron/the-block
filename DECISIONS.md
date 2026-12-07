@@ -81,6 +81,7 @@ Trade-off: original order is kept within each group, not between them.
 - Search matches every word against year, make, model, trim, VIN and lot.
 - Search, filters and sort live in the URL. Changes replace the history entry, so typing doesn’t fill up Back.
 - Default sort is ending soonest: open auctions by end time, then ended ones, most recent first.
+- Which cards show, and their order, stay fixed while time passes (`src/pages/useStableResults.ts`). They are worked out again on a search, filter or sort change, a bid or purchase, or when the page is opened again. Countdowns and statuses stay current. Trade-off: an auction that ends can stay near the top, or in a "Live" filter, until then.
 - Status, make, trim, body style, province and title are multi-select: any selected value matches, and different filters combine.
 - Multi-select is a list of checkboxes that opens in place, so a scrolling filter panel can't clip it. The native `<select multiple>` needs Ctrl-click on desktop, and a UI library was not worth a dependency.
 - Trim options narrow to the selected makes, because there are 79 trims.
@@ -148,6 +149,14 @@ Trade-off: original order is kept within each group, not between them.
 - Within $500 of the buy-now price, the form says that only an amount reaching that price is accepted.
 - Left: if an auction ends in the same moment the buyer confirms, there may be no message that nothing was placed. The panel shows the ended state and the amount that counted.
 - Left: after a bid or purchase above the dataset's highest price, the price slider's top label understates what is listed. A handle at the end still means no limit.
+
+## Second code review
+
+- `engines` in `package.json` now matches what the dependencies need: Node 22.22+, 24, or 26+.
+- Text the bid field can't read, such as "25,000" in some browsers, gets its own message.
+- Specification and seller values wrap between words, breaking a word only if it doesn't fit.
+- Fixed: when an auction ended, the grid reordered and keyboard focus on a card could be lost. The card order is now held still (see Inventory). Rejected: restructuring the virtualized grid, and putting focus back after each re-sort.
+- Known limitation, not tested in Safari: search updates the URL on every keystroke, and Safari limits how often that can happen. A held key might hit the limit.
 
 ## Revisit if time allows
 
