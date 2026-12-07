@@ -129,6 +129,8 @@ Trade-off: original order is kept within each group, not between them.
 - If an auction ends while the confirm step is open, the panel switches to the ended state and nothing is placed.
 - The auction panel's buttons share one 500ms debounce (`src/components/clickDebounce.ts`; it keeps state, so it is not in `src/domain/`). Found in testing: double-clicking "Place bid" could place the bid, because the second click landed on "Confirm bid". Debouncing each button separately would not stop that.
 - Saved data is checked when read. Unreadable or wrongly shaped activity is ignored, and a bad saved time (not a number, or in the future) starts a new schedule. Hand-written checks, not Zod: one small shape did not justify a dependency.
+- Bid amounts are checked by `evaluateBid`, not Zod or a form library: it is one number field, and the rules stay in one tested place.
+- The debounce stops accidental repeats only. A second click after 500ms counts; the recheck on confirm still refuses the same bid or purchase twice.
 - Cut: a browser that blocks storage altogether, or has none left, is not handled.
 - Cut: no way to retract a bid or undo a purchase, and no list of "my bids". The status filter's "Sold" finds purchases.
 - Cut: no upper limit on a bid. The confirm step shows the amount.
@@ -156,7 +158,53 @@ Trade-off: original order is kept within each group, not between them.
 - Text the bid field can't read, such as "25,000" in some browsers, gets its own message.
 - Specification and seller values wrap between words, breaking a word only if it doesn't fit.
 - Fixed: when an auction ended, the grid reordered and keyboard focus on a card could be lost. The card order is now held still (see Inventory). Rejected: restructuring the virtualized grid, and putting focus back after each re-sort.
+- Known limitation, not tested: if keyboard focus is on a card's Bid or Buy now button when that auction ends, the button disappears and focus is lost.
 - Known limitation, not tested in Safari: search updates the URL on every keystroke, and Safari limits how often that can happen. A held key might hit the limit.
+
+## Docker (optional)
+
+An extra way to run the app, so a clone behaves the same on any machine with Docker. `npm` stays the main way.
+
+```sh
+docker build -t the-block .
+docker run --rm -p 8080:8080 the-block
+```
+
+Then open http://localhost:8080.
+
+- Two stages: Node builds the app, and only the built files go into an nginx image that does not run as root.
+- nginx, not `vite preview`, which is meant for local checking rather than serving.
+- Unknown paths return `index.html`, so a direct visit or refresh on a vehicle page works.
+- Image tags fix the Node major and nginx minor version, so patch updates still arrive. npm packages are fixed by the lockfile (`npm ci`).
+- Cut: Compose and Kubernetes files. There is one container and no backend.
+- Checked from a clean copy of the repo's files: image build, responses, and a list and vehicle page in Chromium.
+
+## How it was built
+
+For the walkthrough.
+
+- Claude Code, one plan step per prompt (see [PLAN.md](PLAN.md)), with the diff reviewed and committed after each.
+- Checks: unit tests, type-check, lint, and scripted browser runs through the Playwright plugin.
+- Two `/code-review medium` passes; what was fixed and what was left is listed above.
+- Asking whether buttons were debounced led to a real bug that the first browser checks had missed: a double-click could place a bid.
+- Be ready to explain: the virtualized grid, `useStableResults` and the click debounce.
+
+## Time spent
+
+About 2h 41m from the first commit (11:23) to 14:34 on 2026-12-07, less a 30-minute lunch. This excludes any planning before the first commit, and the README step.
+
+## Not yet verified
+
+- A real phone, including double-taps.
+- A screen reader.
+- Safari and Firefox: browser checks used Chromium only.
+- A fresh clone run by following the README (plan step 7).
+
+## Before submitting
+
+- Write `README.md` from `SUBMISSION.md`. State Node 22.22+, 24, or 26+, and that photos are external placeholders that need a network connection. Include the optional Docker commands above.
+- Push: GitHub does not have the latest commits until then.
+- Clone from GitHub, run it by following the README, and check that the reader has access.
 
 ## Revisit if time allows
 
