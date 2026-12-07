@@ -81,7 +81,9 @@ export function BidActions({ vehicleId, minimumBid, buyNowPrice, evaluate, actio
   function reviewBid() {
     setNotice('')
     if (amount === '') {
-      setError('Enter a bid amount.')
+      // A number field also reports '' for text it can't read, such as "25,000".
+      const unreadable = input.current!.validity.badInput
+      setError(unreadable ? 'Enter digits only, with no commas or symbols.' : 'Enter a bid amount.')
       return
     }
     const result = evaluate(Number(amount))

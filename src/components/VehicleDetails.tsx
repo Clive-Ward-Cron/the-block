@@ -19,7 +19,7 @@ function FieldList({ fields }: { fields: [label: string, value: string][] }) {
       {fields.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-3 border-b border-slate-100 py-2">
           <dt className="text-slate-600">{label}</dt>
-          <dd className="text-right break-all">{value}</dd>
+          <dd className="min-w-0 text-right wrap-anywhere">{value}</dd>
         </div>
       ))}
     </dl>
