@@ -11,6 +11,12 @@ Accepted 2026-12-07.
 - Clean marketplace look: light theme, photo card grid, one accent colour, status badges. Chosen over a dense dealer table and a dark theme.
 - Plain-language help for reserve, buy-now, condition grade and salvage/rebuilt titles.
 
+## Commit convention
+
+- Commits follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) spec.
+- Reason: a consistent, machine-readable history lets future development generate changelogs, release notes and the like automatically.
+- No changelog tooling or commit linting is set up in this prototype.
+
 ## Auction schedule
 
 The dataset's `auction_start` values run from 2026-03-31 to 2026-04-06, so they are all in the past. It also has no end time. We schedule in the app and leave `data/vehicles.json` untouched.
