@@ -118,5 +118,6 @@ About 3 hours 30 minutes, excluding planning beforehand. The core app took about
 - **A server for bids:** validate and order bids there, handle two buyers bidding at once, keep the reserve private and push price updates to other buyers.
 - **Server-side search and paging,** instead of bundling every vehicle into the app. This would also fix the build's size warning.
 - **Integration tests** of the bid flow through the UI, and a pipeline that runs lint, tests and build on each push.
+- **Icons:** I would add an icon library, my preference being Font Awesome, to give listings more depth and make details such as location, odometer and time left quicker to scan.
 - **Accessibility and device testing:** screen reader, real phones, Safari and Firefox.
 - **Buyer features:** tiered bid increments, a watchlist and outbid notifications.

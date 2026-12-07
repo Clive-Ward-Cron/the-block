@@ -234,6 +234,7 @@ About 3h 37m from the first commit (11:23) to 15:30 on 2026-12-07, less a 30-min
 - Tiered bid increments.
 - Market configuration, so the app works for US data (below).
 - Other configuration (below).
+- Icons from a library, preferably Font Awesome (a personal preference), to add depth to listings and make details quicker to scan. Icons would sit alongside the text, not replace it.
 
 ## Market configuration (considered, not built)
 
